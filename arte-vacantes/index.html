@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Generador de arte para vacantes · Saint Luke's Hospitals</title>
+<link rel="icon" href="/assets/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  :root{
+    --navy:#002B49; --navy2:#0E3A5C; --sky:#45AEDD; --sky-soft:#E6F4FB;
+    --gris:#5B6B7F; --borde:#D6E2EE; --fondo:#F4F8FB;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--fondo);color:var(--navy);font-size:13px}
+  .app{display:grid;grid-template-columns:390px 1fr;height:100vh}
+  .panel{background:#fff;border-right:1px solid var(--borde);overflow-y:auto;padding:16px 18px 28px}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .top .marca{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--navy),var(--sky));display:grid;place-items:center;color:#fff;font-weight:800}
+  .top h1{font-size:15px;margin:0;line-height:1.2}
+  .top small{color:var(--gris);font-weight:500}
+  .sec{margin:16px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);border-top:1px solid var(--borde);padding-top:12px}
+  label{display:block;font-size:12px;font-weight:600;margin:9px 0 4px}
+  input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--borde);border-radius:8px;font:inherit;color:var(--navy);background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-color:var(--sky)}
+  textarea{resize:vertical;min-height:66px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:7px 11px;border:1px solid var(--borde);border-radius:999px;cursor:pointer;font-weight:600;font-size:12px;background:#fff;color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .btn-pri{background:var(--navy);color:#fff}
+  .btn-ia{background:linear-gradient(90deg,var(--navy),#0063A7);color:#fff;width:100%;margin-top:10px;padding:12px}
+  .btn-sec{background:var(--sky-soft);color:var(--navy)}
+  .btn-link{background:none;color:#0063A7;padding:4px 0;font-weight:600}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .stage{display:flex;flex-direction:column;align-items:center;padding:18px;gap:12px;overflow:auto}
+  canvas{max-width:100%;max-height:calc(100vh - 170px);box-shadow:0 10px 30px rgba(11,37,69,.18);border-radius:6px;background:#fff}
+  .galeria{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .galeria .mini{width:62px;height:62px;border-radius:8px;cursor:pointer;border:2px solid transparent;background-size:cover;background-position:center}
+  .galeria .mini.on{border-color:var(--sky)}
+  .galeria .mini.inst{background:linear-gradient(135deg,var(--navy2),var(--navy));display:grid;place-items:center;color:#fff;font-size:8.5px;line-height:1.25;font-weight:700;text-align:center;padding:2px}
+  .aviso{background:#FFF7E6;border:1px solid #F5D9A6;color:#7A5300;padding:8px 10px;border-radius:8px;font-size:12px;margin-top:8px;display:none}
+  .estado{font-size:12px;color:var(--gris);min-height:18px;text-align:center}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .enlace{font-size:11px;color:var(--gris);word-break:break-all;margin-top:4px}
+  .ayuda{font-size:11px;color:var(--gris);margin-top:3px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:80vw;z-index:9}
+  .toast.show{opacity:1}.toast.err{background:#B3261E}
+  .spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:g .8s linear infinite;display:none}
+  .cargando .spin{display:inline-block}
+  @keyframes g{to{transform:rotate(360deg)}}
+  a{color:#0063A7}
+  @media (max-width:900px){.app{grid-template-columns:1fr;height:auto}.panel{border-right:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ============ PANEL DE CONTROLES ============ -->
+  <aside class="panel">
+    <div class="top">
+      <img src="/vacantes/logo-saint-lukes.png" alt="Saint Luke's Hospitals" style="height:34px">
+      <div><h1>Generador de arte para vacantes</h1><small>Panel de Reclutamiento · IA</small></div>
+    </div>
+
+    <div class="sec">1 · Vacante</div>
+    <label for="vacante">Vacante abierta (ATS)</label>
+    <select id="vacante"><option>Cargando vacantes…</option></select>
+
+    <label>Formato</label>
+    <div class="chips" id="formatos">
+      <button class="chip on" data-f="post">Post 1:1</button>
+      <button class="chip" data-f="historia">Historia 9:16</button>
+      <button class="chip" data-f="horizontal">Horizontal</button>
+    </div>
+
+    <label for="canal">Canal de difusión</label>
+    <select id="canal"></select>
+    <div class="enlace" id="enlaceTxt"></div>
+
+    <div class="sec">2 · Fondo con IA</div>
+    <label for="escena">Escena (puedes editarla)</label>
+    <textarea id="escena" rows="3"></textarea>
+    <button class="btn btn-link" id="btnSugerir" type="button">↺ Sugerir escena según el puesto</button>
+
+    <label for="estilo">Estilo visual</label>
+    <select id="estilo">
+      <option value="foto">Fotografía realista</option>
+      <option value="ilustracion">Ilustración plana</option>
+      <option value="render3d">Render 3D suave</option>
+      <option value="abstracto">Abstracto institucional (sin personas)</option>
+    </select>
+
+    <button class="btn btn-ia" id="btnIA" type="button"><span class="spin"></span><span class="lbl">✨ Generar fondo con IA</span></button>
+    <div class="aviso" id="avisoIA">La IA aún no está conectada. Escribe la clave de acceso en <b>Conexión</b> (al final del panel). Mientras tanto puedes usar el fondo institucional.</div>
+    <div class="galeria" id="galeria"></div>
+    <div class="ayuda">Cada fondo generado queda aquí para comparar. El texto, el logo y el QR se colocan encima, sin pasar por la IA.</div>
+
+    <div class="sec">3 · Textos del arte</div>
+    <label for="kicker">Encabezado</label>
+    <input id="kicker" value="¡Estamos contratando!">
+    <label for="puesto">Puesto</label>
+    <input id="puesto">
+    <label for="sede">Sede · turno</label>
+    <input id="sede">
+    <label for="bullets">Puntos clave (uno por línea, máx. 4)</label>
+    <textarea id="bullets" rows="4"></textarea>
+    <label for="cta">Llamado a la acción</label>
+    <input id="cta" value="Escanea el código y postúlate">
+
+    <div class="sec">Conexión</div>
+    <label for="clave">Clave de acceso (ARTE_CLAVE del ATS)</label>
+    <div class="row">
+      <input id="clave" type="password" autocomplete="off" placeholder="Clave del generador">
+      <button class="btn btn-sec" id="btnClave" type="button" style="flex:0 0 auto">Conectar</button>
+    </div>
+    <div class="ayuda" id="estadoIA">Sin conectar: solo fondo institucional y descarga.</div>
+  </aside>
+
+  <!-- ============ VISTA PREVIA ============ -->
+  <main class="stage">
+    <canvas id="lienzo" width="1080" height="1080"></canvas>
+    <div class="acciones">
+      <button class="btn btn-pri" id="btnGuardar" type="button"><span class="spin"></span><span class="lbl">💾 Guardar en Drive</span></button>
+      <button class="btn btn-sec" id="btnDescargar" type="button">⬇ Descargar PNG</button>
+      <button class="btn btn-sec" id="btnCopy" type="button">📋 Copiar texto para publicación</button>
+    </div>
+    <div class="estado" id="estado"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= Configuración ================= */
+const CONFIG = {
+  // ATS Saint Luke's (Web.gs) — la misma URL que usa /vacantes/
+  API_URL: 'https://script.google.com/macros/s/AKfycbzY_9Wb7GkB4hNJpe571PqTnNsvK7ZX5SmaYVm49Q621PD-zVgCxOkDzftVj__TD3Q9/exec',
+  URL_VACANTES: 'https://rhinobuild.github.io/vacantes/',
+  LOGO: '/vacantes/logo-saint-lukes.png',
+  CLAVE_STORAGE: 'slh_arte_clave'
+};
+// Códigos de fuente: los mismos que reconoce /vacantes/ en ?src=
+const CANALES = [
+  ['fb', 'Facebook'], ['ig', 'Instagram'], ['wa', 'WhatsApp'], ['tt', 'TikTok'],
+  ['li', 'LinkedIn'], ['qr', 'Impreso / cartel'], ['correo', 'Correo']
+];
+
+/* ================= Configuración visual ================= */
+// Colores tomados del logotipo de Saint Luke's
+const C = { NAVY:'#002B49', NAVY_RGB:'0,43,73', NAVY2:'#0E3A5C', BLUE:'#0063A7', SKY:'#45AEDD', SKY_SOFT:'#CFEAF7', WHITE:'#FFFFFF' };
+const FUENTE = 'Montserrat, Arial, sans-serif';
+
+const FORMATOS = {
+  post:       { w:1080, h:1080, u:1.00, nombre:'post' },
+  historia:   { w:1080, h:1920, u:1.10, nombre:'historia' },
+  horizontal: { w:1200, h:628,  u:0.66, nombre:'horizontal' }
+};
+
+const ESCENAS = [
+  [/enfermer/,                         'enfermera con uniforme clínico azul marino atendiendo con calidez en un pasillo moderno y luminoso de hospital'],
+  [/quirofano|instrument|ceye/,        'quirófano moderno e impecable con lámparas quirúrgicas y equipo de última generación'],
+  [/radiolog|rayos|imagen|tomograf|resonan/, 'sala moderna de rayos X o tomografía con un técnico operando el equipo'],
+  [/laborator|quimic|patolog/,         'laboratorio clínico moderno con microscopio, tubos de muestra y luz limpia'],
+  [/paramedic|ambulanc|prehosp|tum/,   'ambulancia moderna frente a la entrada de urgencias de un hospital al atardecer'],
+  [/medic|doctor|pediatr|cirujan|anestes|intensiv/, 'médico con bata blanca y estetoscopio en un consultorio moderno y luminoso'],
+  [/farmac|almacen|compras|inventar/,  'almacén o farmacia hospitalaria ordenada con estantes de insumos médicos'],
+  [/manten|ingenier|biomedic|electric/, 'técnico de mantenimiento revisando equipo en un cuarto de máquinas limpio de hospital'],
+  [/cocina|nutri|alimento|cocin/,      'cocina hospitalaria profesional de acero inoxidable con alimentos frescos'],
+  [/limpieza|intendenc|camarer|lavander/, 'habitación hospitalaria impecable, luminosa y ordenada'],
+  [/chofer|conductor|transport/,       'camioneta blanca ejecutiva estacionada frente a la entrada de un hospital moderno'],
+  [/recepci|admis|caja|factur|cobranz|contab|administr|recursos humanos|capital humano|\brh\b|sistemas|\bti\b/, 'oficina administrativa moderna y luminosa de hospital con escritorio y computadora'],
+  [/seguridad|vigilan/,                'acceso principal de un hospital moderno de noche, bien iluminado y seguro']
+];
+const ESCENA_DEFAULT = 'fachada de un hospital moderno con cielo azul y palmeras';
+
+/* ================= Estado ================= */
+const st = { vacantes:[], vacante:null, formato:'post', img:null, galeria:[], sel:-1, logo:null, ia:false };
+const $ = id => document.getElementById(id);
+
+/* ================= API del ATS ================= */
+async function api(body){
+  const r = await fetch(CONFIG.API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!d || d.ok === false) throw new Error((d && d.error) || 'El ATS no respondió correctamente.');
+  return d;
+}
+function clave(){ try { return localStorage.getItem(CONFIG.CLAVE_STORAGE) || ''; } catch (e) { return ''; } }
+
+/* ================= Arranque ================= */
+document.addEventListener('DOMContentLoaded', () => {
+  $('canal').innerHTML = CANALES.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
+  $('clave').value = clave();
+  enlazarUI();
+  dibujarGaleria();
+  render();
+  Promise.all(['400','600','700','800'].map(w => document.fonts.load(w + ' 40px Montserrat'))).then(render).catch(()=>{});
+  const im = new Image(); im.onload = () => { st.logo = im; render(); }; im.src = CONFIG.LOGO;
+  cargarVacantes();
+  verificarIA(false);
+});
+
+async function cargarVacantes(){
+  try {
+    const d = await api({ action:'vacantes_web' });
+    st.vacantes = d.vacantes || [];
+  } catch (e) {
+    toast('No pude cargar las vacantes del ATS: ' + e.message, true);
+  }
+  const sel = $('vacante');
+  sel.innerHTML = st.vacantes.length
+    ? st.vacantes.map((v,i) => `<option value="${i}">${esc(v.puesto)}${v.sede ? ' — ' + esc(v.sede) : ''} (${esc(v.id)})</option>`).join('')
+    : '<option value="">(Sin vacantes abiertas — escribe los datos a mano)</option>';
+  if (st.vacantes.length) elegirVacante(0); else actualizarEnlace();
+}
+
+async function verificarIA(avisar){
+  const k = clave();
+  st.ia = false;
+  if (k){
+    try { await api({ action:'arte_estado', clave:k }); st.ia = true; }
+    catch (e) { if (avisar) toast(e.message, true); }
+  }
+  $('btnIA').disabled = !st.ia;
+  $('avisoIA').style.display = st.ia ? 'none' : 'block';
+  $('estadoIA').textContent = st.ia ? 'Conectado ✔ — IA y guardado en Drive disponibles.' : 'Sin conectar: solo fondo institucional y descarga.';
+  if (st.ia && avisar) toast('IA conectada ✔');
+}
+
+function enlazarUI(){
+  $('vacante').addEventListener('change', e => { if (e.target.value !== '') elegirVacante(+e.target.value); });
+  document.querySelectorAll('#formatos .chip').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#formatos .chip').forEach(x => x.classList.toggle('on', x === b));
+    st.formato = b.dataset.f; render();
+  }));
+  $('canal').addEventListener('change', () => { actualizarEnlace(); render(); });
+  ['kicker','puesto','sede','bullets','cta'].forEach(id => $(id).addEventListener('input', render));
+  $('btnSugerir').addEventListener('click', () => { $('escena').value = sugerirEscena(st.vacante); });
+  $('btnIA').addEventListener('click', generarFondo);
+  $('btnGuardar').addEventListener('click', guardar);
+  $('btnDescargar').addEventListener('click', descargar);
+  $('btnCopy').addEventListener('click', copiarTexto);
+  $('btnClave').addEventListener('click', () => {
+    try { localStorage.setItem(CONFIG.CLAVE_STORAGE, $('clave').value.trim()); } catch (e) {}
+    verificarIA(true);
+  });
+}
+
+const vinetas = t => String(t || '').split(/\r?\n|\s+·\s+|;|•/).map(s => s.replace(/^[-*·\s]+/, '').trim()).filter(Boolean);
+
+function elegirVacante(i){
+  const v = st.vacantes[i]; st.vacante = v;
+  $('puesto').value = v.puesto || '';
+  const sedes = (v.sedes && v.sedes.length ? v.sedes : [v.sede]).filter(Boolean).join(', ');
+  $('sede').value = [sedes, v.turno || v.jornada].filter(Boolean).join(' · ');
+  const puntos = vinetas(v.requisitos).slice(0, 3).concat(vinetas(v.prestaciones).slice(0, 1));
+  $('bullets').value = puntos.slice(0, 4).join('\n');
+  $('escena').value = sugerirEscena(v);
+  actualizarEnlace(); render();
+}
+
+function sugerirEscena(v){
+  if (!v) return ESCENA_DEFAULT;
+  const t = norm((v.puesto || '') + ' ' + (v.area || ''));
+  for (const [re, txt] of ESCENAS) if (re.test(t)) return txt;
+  return ESCENA_DEFAULT;
+}
+
+function enlace(){
+  const id = st.vacante ? st.vacante.id : '';
+  const base = id ? CONFIG.URL_VACANTES + encodeURIComponent(id) + '/' : CONFIG.URL_VACANTES;
+  return base + '?src=' + encodeURIComponent($('canal').value || 'web');
+}
+function actualizarEnlace(){ $('enlaceTxt').textContent = 'Enlace del QR: ' + enlace(); }
+
+/* ================= IA ================= */
+async function generarFondo(){
+  const btn = $('btnIA'); cargando(btn, true);
+  const t0 = Date.now();
+  const reloj = setInterval(() => estado('Generando fondo con IA… ' + Math.round((Date.now()-t0)/1000) + ' s'), 500);
+  try {
+    const r = await api({
+      action:'arte_fondo_ia', clave: clave(),
+      escena: $('escena').value, estilo: $('estilo').value, formato: st.formato,
+      puesto: $('puesto').value, vacanteId: st.vacante ? st.vacante.id : ''
+    });
+    st.galeria.unshift({ src:r.dataUrl, formato:st.formato });
+    if (st.galeria.length > 8) st.galeria.pop();
+    usarFondo(0);
+    toast('Fondo listo ✔');
+  } catch (e) {
+    toast(e.message, true);
+  } finally {
+    clearInterval(reloj); cargando(btn, false); estado('');
+  }
+}
+
+function usarFondo(i){
+  st.sel = i;
+  if (i < 0){ st.img = null; dibujarGaleria(); render(); return; }
+  const im = new Image();
+  im.onload = () => { st.img = im; dibujarGaleria(); render(); };
+  im.src = st.galeria[i].src;
+}
+
+function dibujarGaleria(){
+  const g = $('galeria');
+  g.innerHTML = `<div class="mini inst ${st.sel < 0 ? 'on' : ''}" data-i="-1">Fondo<br>institucional</div>` +
+    st.galeria.map((f,i) => `<div class="mini ${st.sel === i ? 'on' : ''}" data-i="${i}" title="Generado en formato ${f.formato}" style="background-image:url('${f.src}')"></div>`).join('');
+  g.querySelectorAll('.mini').forEach(el => el.addEventListener('click', () => usarFondo(+el.dataset.i)));
+}
+
+/* ================= Dibujo ================= */
+let pendiente = false;
+function render(){ if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; dibujar(); }); }
+
+function dibujar(){
+  const F = FORMATOS[st.formato], W = F.w, H = F.h;
+  const cv = $('lienzo'), ctx = cv.getContext('2d');
+  cv.width = W; cv.height = H;
+  const horiz = st.formato === 'horizontal';
+
+  // Fondo
+  if (st.img) cubrir(ctx, st.img, W, H); else fondoInstitucional(ctx, W, H);
+
+  // Medidas generales
+  const pad = horiz ? Math.round(H * 0.08) : Math.round(W * 0.065);
+  const LH = horiz ? 54 : (st.formato === 'historia' ? 104 : 88);   // alto del logo
+  const FH = horiz ? 8 : 14;                                         // franja inferior
+  const colW = horiz ? Math.round(W * 0.56) - pad : W - pad * 2;
+  const arriba = pad + LH + (horiz ? 18 : 40);
+  const abajo = H - pad - FH;
+  const disponible = abajo - arriba;
+
+  // Ajuste automático de escala para que todo quepa
+  let s = 1, lay = maquetar(ctx, F.u * s, colW);
+  while (lay.h > disponible && s > 0.55){ s -= 0.05; lay = maquetar(ctx, F.u * s, colW); }
+
+  const y0 = horiz ? arriba + Math.max(0, (disponible - lay.h) / 2) : abajo - lay.h;
+
+  // Velos para legibilidad
+  const sup = ctx.createLinearGradient(0, 0, 0, pad + LH + 120);
+  sup.addColorStop(0, `rgba(${C.NAVY_RGB},.55)`); sup.addColorStop(1, `rgba(${C.NAVY_RGB},0)`);
+  ctx.fillStyle = sup; ctx.fillRect(0, 0, W, pad + LH + 120);
+
+  if (horiz){
+    const g = ctx.createLinearGradient(0, 0, W, 0);
+    const a = (pad + colW) / W, b = Math.min(1, (pad + colW + 240) / W);
+    g.addColorStop(0, `rgba(${C.NAVY_RGB},.95)`); g.addColorStop(a, `rgba(${C.NAVY_RGB},.86)`); g.addColorStop(b, `rgba(${C.NAVY_RGB},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  } else {
+    const gTop = Math.max(0, y0 - 300 * F.u);
+    const g = ctx.createLinearGradient(0, gTop, 0, H);
+    const f = clamp((y0 - 30 - gTop) / (H - gTop), 0.02, 0.97);
+    g.addColorStop(0, `rgba(${C.NAVY_RGB},0)`); g.addColorStop(f, `rgba(${C.NAVY_RGB},.86)`); g.addColorStop(1, `rgba(${C.NAVY_RGB},.97)`);
+    ctx.fillStyle = g; ctx.fillRect(0, gTop, W, H - gTop);
+  }
+
+  // Encabezado: logo + etiqueta
+  dibujarLogo(ctx, pad, pad, LH);
+  if (!horiz){
+    ctx.save();
+    ctx.font = `600 ${Math.round(22 * F.u)}px ${FUENTE}`; ctx.fillStyle = C.SKY_SOFT;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    espaciado(ctx, 3 * F.u); ctx.fillText('BOLSA DE TRABAJO', W - pad, pad + LH / 2); espaciado(ctx, 0);
+    ctx.restore();
+  }
+
+  // Contenido
+  lay.items.forEach(it => it.fn(pad, y0 + it.y));
+
+  // Franja inferior
+  ctx.fillStyle = C.SKY; ctx.fillRect(0, H - FH, W, FH);
+}
+
+function maquetar(ctx, u, colW){
+  const items = []; let h = 0;
+  const add = (alto, fn) => { items.push({ y:h, fn }); h += alto; };
+
+  // Encabezado (kicker)
+  const kick = $('kicker').value.trim().toUpperCase();
+  if (kick){
+    const fs = 30 * u;
+    add(fs * 1.35, (x, y) => {
+      ctx.save(); sombra(ctx, u);
+      ctx.fillStyle = C.SKY; ctx.fillRect(x, y + fs * 0.12, 8 * u, fs * 0.95);
+      ctx.font = `700 ${fs}px ${FUENTE}`; ctx.textBaseline = 'top'; espaciado(ctx, 3 * u);
+      ctx.fillText(kick, x + 22 * u, y); espaciado(ctx, 0); ctx.restore();
+    });
+    h += 14 * u;
+  }
+
+  // Puesto (se ajusta para caber en máx. 3 líneas)
+  const puesto = $('puesto').value.trim() || 'Puesto';
+  let fsT = 96 * u, lineasT;
+  do {
+    ctx.font = `800 ${fsT}px ${FUENTE}`;
+    lineasT = partir(ctx, puesto, colW);
+    if (lineasT.length <= 3) break;
+    fsT -= 4 * u;
+  } while (fsT > 46 * u);
+  lineasT = truncar(ctx, lineasT, 3, colW);
+  const fT = fsT;
+  add(lineasT.length * fT * 1.06, (x, y) => {
+    ctx.save(); sombra(ctx, u); ctx.fillStyle = C.WHITE; ctx.font = `800 ${fT}px ${FUENTE}`; ctx.textBaseline = 'top';
+    lineasT.forEach((l, i) => ctx.fillText(l, x, y + i * fT * 1.06)); ctx.restore();
+  });
+
+  // Sede · turno
+  const sede = $('sede').value.trim();
+  if (sede){
+    h += 10 * u;
+    const fs = 34 * u; ctx.font = `600 ${fs}px ${FUENTE}`;
+    const ls = truncar(ctx, partir(ctx, sede, colW), 2, colW);
+    add(ls.length * fs * 1.25, (x, y) => {
+      ctx.save(); sombra(ctx, u); ctx.fillStyle = C.SKY_SOFT; ctx.font = `600 ${fs}px ${FUENTE}`; ctx.textBaseline = 'top';
+      ls.forEach((l, i) => ctx.fillText(l, x, y + i * fs * 1.25)); ctx.restore();
+    });
+  }
+
+  // Puntos clave
+  const puntos = $('bullets').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+  if (puntos.length){
+    h += 26 * u;
+    const fs = 29 * u, sang = 46 * u, r = 13 * u;
+    puntos.forEach((p, k) => {
+      ctx.font = `500 ${fs}px ${FUENTE}`;
+      const ls = truncar(ctx, partir(ctx, p, colW - sang), 2, colW - sang);
+      add(ls.length * fs * 1.3 + (k < puntos.length - 1 ? 10 * u : 0), (x, y) => {
+        ctx.save();
+        palomita(ctx, x, y + fs * 0.62 - r, r);
+        sombra(ctx, u); ctx.fillStyle = C.WHITE; ctx.font = `500 ${fs}px ${FUENTE}`; ctx.textBaseline = 'top';
+        ls.forEach((l, i) => ctx.fillText(l, x + sang, y + i * fs * 1.3 + fs * 0.08)); ctx.restore();
+      });
+    });
+  }
+
+  // QR + llamado a la acción
+  h += 34 * u;
+  const qr = 200 * u, gap = 28 * u, txtW = colW - qr - gap;
+  const fsC = 34 * u, fsU = 22 * u;
+  ctx.font = `800 ${fsC}px ${FUENTE}`;
+  const lc = truncar(ctx, partir(ctx, $('cta').value.trim() || 'Postúlate', txtW), 3, txtW);
+  const url = CONFIG.URL_VACANTES.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const altoTxt = lc.length * fsC * 1.15 + 14 * u + fsU * 1.3;
+  add(Math.max(qr, altoTxt), (x, y) => {
+    dibujarQR(ctx, enlace(), x, y, qr);
+    const ty = y + Math.max(0, (qr - altoTxt) / 2);
+    ctx.save(); sombra(ctx, u); ctx.textBaseline = 'top';
+    ctx.fillStyle = C.WHITE; ctx.font = `800 ${fsC}px ${FUENTE}`;
+    lc.forEach((l, i) => ctx.fillText(l, x + qr + gap, ty + i * fsC * 1.15));
+    ctx.fillStyle = C.SKY; ctx.font = `600 ${fsU}px ${FUENTE}`;
+    ctx.fillText(url, x + qr + gap, ty + lc.length * fsC * 1.15 + 14 * u);
+    ctx.restore();
+  });
+
+  return { h, items };
+}
+
+/* ================= Utilidades de dibujo ================= */
+function cubrir(ctx, img, W, H){
+  const r = Math.max(W / img.width, H / img.height);
+  const w = img.width * r, h = img.height * r;
+  ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+}
+
+function fondoInstitucional(ctx, W, H){
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, C.NAVY2); g.addColorStop(1, C.NAVY);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const circ = (x, y, r, a) => { ctx.globalAlpha = a; ctx.fillStyle = C.SKY; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+  circ(W * 0.88, H * 0.16, Math.min(W, H) * 0.36, .16);
+  circ(W * 1.02, H * 0.52, Math.min(W, H) * 0.24, .12);
+  circ(W * 0.06, H * 0.02, Math.min(W, H) * 0.22, .07);
+  ctx.globalAlpha = 1;
+}
+
+function dibujarLogo(ctx, x, y, alto){
+  ctx.save();
+  if (st.logo){
+    const padI = alto * 0.16, h = alto - padI * 2, w = h * (st.logo.width / st.logo.height);
+    ctx.fillStyle = 'rgba(255,255,255,.96)';
+    rr(ctx, x, y, w + padI * 2.4, alto, alto * 0.22); ctx.fill();
+    ctx.drawImage(st.logo, x + padI * 1.2, y + padI, w, h);
+  } else {
+    ctx.fillStyle = C.WHITE; ctx.textBaseline = 'middle';
+    ctx.font = `800 ${alto * 0.36}px ${FUENTE}`;
+    ctx.fillText("Saint Luke's", x, y + alto * 0.32);
+    ctx.fillStyle = C.SKY; ctx.font = `600 ${alto * 0.22}px ${FUENTE}`;
+    espaciado(ctx, alto * 0.04); ctx.fillText('HOSPITALS', x, y + alto * 0.7); espaciado(ctx, 0);
+  }
+  ctx.restore();
+}
+
+function dibujarQR(ctx, texto, x, y, size){
+  ctx.save();
+  ctx.fillStyle = C.WHITE; rr(ctx, x, y, size, size, size * 0.07); ctx.fill();
+  try {
+    const q = qrcode(0, 'M'); q.addData(texto); q.make();
+    const n = q.getModuleCount(), margen = 3;
+    const celda = Math.floor(size / (n + margen * 2));
+    const off = (size - celda * n) / 2;
+    ctx.fillStyle = C.NAVY;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+      if (q.isDark(r, c)) ctx.fillRect(Math.round(x + off + c * celda), Math.round(y + off + r * celda), celda, celda);
+  } catch (e) { console.warn('QR', e); }
+  ctx.restore();
+}
+
+function palomita(ctx, x, y, r){
+  ctx.save();
+  ctx.fillStyle = C.SKY; ctx.beginPath(); ctx.arc(x + r, y + r, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = C.NAVY; ctx.lineWidth = r * 0.3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(x + r * 0.55, y + r * 1.02); ctx.lineTo(x + r * 0.88, y + r * 1.35); ctx.lineTo(x + r * 1.48, y + r * 0.68); ctx.stroke();
+  ctx.restore();
+}
+
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function partir(ctx, texto, maxW){
+  const palabras = String(texto).split(/\s+/).filter(Boolean), lineas = []; let act = '';
+  for (const p of palabras){
+    const prueba = act ? act + ' ' + p : p;
+    if (!act || ctx.measureText(prueba).width <= maxW) act = prueba; else { lineas.push(act); act = p; }
+  }
+  if (act) lineas.push(act);
+  return lineas;
+}
+
+function truncar(ctx, lineas, max, maxW){
+  if (lineas.length <= max) return lineas;
+  const r = lineas.slice(0, max); let u = r[max - 1];
+  while (u.length && ctx.measureText(u + '…').width > maxW) u = u.slice(0, -1);
+  r[max - 1] = u.trimEnd() + '…';
+  return r;
+}
+
+function sombra(ctx, u){ ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 14 * u; ctx.shadowOffsetY = 2 * u; }
+function espaciado(ctx, px){ if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+/* ================= Acciones ================= */
+async function guardar(){
+  if (!st.ia){ toast('Para guardar en Drive conecta primero la clave (sección Conexión). Mientras, usa Descargar PNG.', true); return; }
+  const btn = $('btnGuardar'); cargando(btn, true); estado('Guardando en Drive…');
+  try {
+    const r = await api({
+      action:'arte_guardar', clave: clave(),
+      dataUrl: $('lienzo').toDataURL('image/png'),
+      vacanteId: st.vacante ? st.vacante.id : '', puesto: $('puesto').value,
+      formato: st.formato, canal: $('canal').value, enlace: enlace(),
+      escena: st.img ? $('estilo').value + ' | ' + $('escena').value : 'Fondo institucional'
+    });
+    $('estado').innerHTML = `Guardado: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`;
+    toast('Arte guardado en Drive ✔');
+  } catch (e) {
+    estado(''); toast(e.message, true);
+  } finally { cargando(btn, false); }
+}
+
+function descargar(){
+  const a = document.createElement('a');
+  a.href = $('lienzo').toDataURL('image/png');
+  a.download = [slug($('puesto').value), st.formato, $('canal').value].join('_') + '.png';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function copiarTexto(){
+  const puntos = $('bullets').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+  const sede = $('sede').value.trim();
+  const texto = [
+    `🏥 ¡Únete a Saint Luke's Hospitals!`,
+    `Buscamos: ${$('puesto').value.trim()}${sede ? ' — ' + sede : ''}`,
+    puntos.length ? '\n' + puntos.map(p => '✅ ' + p).join('\n') : '',
+    `\n👉 Postúlate aquí: ${enlace()}`
+  ].filter(Boolean).join('\n');
+  const fallback = () => {
+    const t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t);
+    t.select(); try { document.execCommand('copy'); toast('Texto copiado ✔'); } catch (e) { toast('No se pudo copiar', true); }
+    t.remove();
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(texto).then(() => toast('Texto copiado ✔')).catch(fallback);
+  else fallback();
+}
+
+/* ================= Varios ================= */
+function cargando(btn, on){ btn.disabled = on; btn.classList.toggle('cargando', on); }
+function estado(t){ $('estado').textContent = t; }
+function toast(msg, err){
+  const t = $('toast'); t.textContent = msg; t.classList.toggle('err', !!err); t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), err ? 6000 : 2500);
+}
+function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function slug(s){ return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'vacante'; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+</html>
