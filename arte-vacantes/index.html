@@ -175,8 +175,14 @@ const ESCENAS = [
 ];
 const ESCENA_DEFAULT = 'fachada de un hospital moderno con cielo azul y palmeras';
 
+/* Biblioteca de fondos prediseñados (gratis, sin API). Se elige sola según el puesto. */
+const BIBLIOTECA = [
+  { id:'enfermeria', nombre:'Enfermería / UCI', re:/enfermer|intensiv|\buci\b/, src:'fondos/enfermeria.jpg' },
+  { id:'medicos',    nombre:'Consultorio',      re:/medic|doctor|pediatr|dermat|cirujan|anestes|urgenci/, src:'fondos/medicos.jpg' }
+];
+
 /* ================= Estado ================= */
-const st = { vacantes:[], vacante:null, formato:'post', img:null, galeria:[], sel:-1, logo:null, ia:false };
+const st = { vacantes:[], vacante:null, formato:'post', img:null, galeria:[], sel:-1, biblio:-1, logo:null, ia:false };
 const $ = id => document.getElementById(id);
 
 /* ================= API del ATS ================= */
@@ -257,6 +263,9 @@ function elegirVacante(i){
   const puntos = vinetas(v.requisitos).slice(0, 3).concat(vinetas(v.prestaciones).slice(0, 1));
   $('bullets').value = puntos.slice(0, 4).join('\n');
   $('escena').value = sugerirEscena(v);
+  const kb = biblioParaVacante(v);
+  if (kb >= 0 && st.sel < 0) usarBiblioteca(kb);
+  else if (kb < 0 && st.sel === -2) usarFondo(-1);
   actualizarEnlace(); render();
 }
 
@@ -296,6 +305,16 @@ async function generarFondo(){
   }
 }
 
+function biblioParaVacante(v){
+  const t = norm((v.puesto || '') + ' ' + (v.area || ''));
+  return BIBLIOTECA.findIndex(b => b.re.test(t));
+}
+function usarBiblioteca(k){
+  const im = new Image();
+  im.onload = () => { st.img = im; st.sel = -2; st.biblio = k; dibujarGaleria(); render(); };
+  im.src = BIBLIOTECA[k].src;
+}
+
 function usarFondo(i){
   st.sel = i;
   if (i < 0){ st.img = null; dibujarGaleria(); render(); return; }
@@ -306,9 +325,12 @@ function usarFondo(i){
 
 function dibujarGaleria(){
   const g = $('galeria');
-  g.innerHTML = `<div class="mini inst ${st.sel < 0 ? 'on' : ''}" data-i="-1">Fondo<br>institucional</div>` +
+  g.innerHTML = `<div class="mini inst ${st.sel === -1 ? 'on' : ''}" data-i="-1">Fondo<br>institucional</div>` +
+    BIBLIOTECA.map((b,k) => `<div class="mini ${st.sel === -2 && st.biblio === k ? 'on' : ''}" data-b="${k}" title="Biblioteca: ${esc(b.nombre)}" style="background-image:url('${b.src}')"></div>`).join('') +
     st.galeria.map((f,i) => `<div class="mini ${st.sel === i ? 'on' : ''}" data-i="${i}" title="Generado en formato ${f.formato}" style="background-image:url('${f.src}')"></div>`).join('');
-  g.querySelectorAll('.mini').forEach(el => el.addEventListener('click', () => usarFondo(+el.dataset.i)));
+  g.querySelectorAll('.mini').forEach(el => el.addEventListener('click', () => {
+    if (el.dataset.b !== undefined) usarBiblioteca(+el.dataset.b); else usarFondo(+el.dataset.i);
+  }));
 }
 
 /* ================= Dibujo ================= */
