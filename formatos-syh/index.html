@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatos de Seguridad e Higiene · RHINOBUILD</title>
+<meta name="description" content="Formatos de seguridad e higiene para tu empresa, llenos con tus datos y tu logotipo. Descárgalos en Word o PDF.">
+<link rel="canonical" href="https://rhinobuild.github.io/formatos-syh/">
+<meta property="og:title" content="Formatos de Seguridad e Higiene · RHINOBUILD">
+<meta property="og:description" content="Captura los datos de tu empresa una sola vez y descarga cada formato en Word o PDF, con tu logotipo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rhinobuild.github.io/formatos-syh/">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<style>
+:root{
+  --navy:#0B2545; --navy2:#13315C; --blue:#1E6FBA; --blue-d:#175a98; --sky:#8DC3EE; --sky-l:#EAF3FB;
+  --ink:#1b2a41; --muted:#5d6f86; --line:#d6e2ef; --bg:#F4F8FC; --ok:#1a7f4b; --err:#b3261e;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+.solo-pronto{display:none!important}
+body.sin-venta .btn.solo-pronto{display:inline-flex!important}
+body.sin-venta section.solo-pronto,body.sin-venta div.solo-pronto,body.sin-venta p.solo-pronto{display:block!important}
+body.sin-venta .solo-venta{display:none!important}
+body.sin-api .solo-api{display:none!important}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* ---------- barra superior ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:var(--navy);color:#fff}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:18px;color:#fff;text-decoration:none}
+.marca i{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--sky),var(--blue));display:inline-block;position:relative}
+.marca i::after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;border:3px solid var(--navy);border-radius:2px}
+.top nav{display:flex;gap:18px;align-items:center;font-size:14px}
+.top nav a,.top nav button{color:#dbe9f7;text-decoration:none;background:none;border:0;padding:6px 0}
+.top nav a:hover,.top nav button:hover{color:#fff}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:16px;text-decoration:none;transition:.15s}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-d)}
+.btn.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn.sec:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn.line{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn.line:hover{border-color:var(--blue)}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:8px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---------- landing ---------- */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d4a85 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:clamp(40px,7vw,88px) clamp(16px,4vw,48px)}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:#dbe9f7;max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.mini{font-size:14px;color:#b9d0e8}
+.mock{position:relative;height:340px}
+.mock .hoja-m{position:absolute;background:#fff;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:18px;color:#222}
+.mock .m1{inset:0 60px 30px 0;transform:rotate(-3deg)}
+.mock .m2{inset:40px 0 0 70px;transform:rotate(3deg)}
+.hoja-m .lg{display:flex;align-items:center;gap:8px;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:12px}
+.hoja-m .lg b{display:inline-block;width:44px;height:22px;border:2px dashed #9bb5d1;border-radius:4px;font-size:8px;color:#7b93ad;text-align:center;line-height:18px}
+.hoja-m .lg span{height:8px;flex:1;background:#d6dde6;border-radius:4px}
+.hoja-m .tt{height:10px;width:70%;background:#222;margin:0 auto 14px;border-radius:2px}
+.hoja-m .ln{height:7px;background:#e3e8ef;border-radius:3px;margin:8px 0}
+.hoja-m .ln.s{width:60%}
+.hoja-m .tb{display:grid;grid-template-columns:1fr 2fr;border:1px solid #9aa6b5;margin:12px 0}
+.hoja-m .tb div{height:16px;border-bottom:1px solid #c9d1dc}
+.hoja-m .tb div:nth-child(odd){background:#f0f3f7;border-right:1px solid #c9d1dc}
+.sec-w{max-width:1120px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px)}
+.sec-w h2{font-size:clamp(26px,3.4vw,36px);color:var(--navy);margin-bottom:10px;letter-spacing:-.01em}
+.sec-w .sub{color:var(--muted);margin:0 0 28px;max-width:40em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .cod{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--blue);background:var(--sky-l);padding:3px 9px;border-radius:99px;margin-bottom:10px}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:p}
+.paso{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px 70px;position:relative}
+.paso::before{counter-increment:p;content:counter(p);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.paso b{display:block;color:var(--navy);margin-bottom:4px}
+.paso span{color:var(--muted);font-size:15px}
+.precio-box{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.precio-box .p{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1}
+.precio-box .p small{font-size:18px;font-weight:600;color:var(--sky)}
+.precio-box ul{margin:10px 0 0;padding-left:18px;color:#dbe9f7}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.faq p{margin:10px 0 0;color:var(--muted)}
+.pie{background:var(--navy);color:#b9d0e8;text-align:center;padding:26px 16px;font-size:14px}
+.pie a{color:#dbe9f7}
+
+/* ---------- modales ---------- */
+.velo{position:fixed;inset:0;background:rgba(11,37,69,.6);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal{background:#fff;border-radius:16px;width:min(520px,100%);padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
+.modal h3{font-size:22px;color:var(--navy);margin-bottom:6px}
+.modal p.s{margin:0 0 16px;color:var(--muted);font-size:15px}
+.modal .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;color:var(--muted);line-height:1}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--navy);margin:12px 0 4px}
+input.i,select.i,textarea.i{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(30,111,186,.18)}
+textarea.i{min-height:70px;resize:vertical}
+.metodo{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;cursor:pointer}
+.metodo input{margin-top:4px}
+.metodo:has(input:checked){border-color:var(--blue);background:var(--sky-l)}
+.metodo b{display:block;color:var(--navy)}
+.metodo span{font-size:13px;color:var(--muted)}
+.aviso{border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.aviso.err{background:#fdecea;color:var(--err)}
+.aviso.ok{background:#e6f4ec;color:var(--ok)}
+.aviso.info{background:var(--sky-l);color:var(--navy)}
+.datos-pago{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+.datos-pago div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.datos-pago span{color:var(--muted)}
+.datos-pago b{word-break:break-all;text-align:right}
+.codigo-grande{font-size:26px;font-weight:800;letter-spacing:.08em;background:var(--sky-l);color:var(--navy);padding:14px;border-radius:10px;text-align:center;margin:14px 0;user-select:all}
+.acciones-m{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acciones-m .btn{flex:1}
+
+/* ---------- aplicación ---------- */
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,3vw,32px);background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.appbar .em{font-weight:700;color:var(--navy)}
+.badge-demo{background:#fff4d6;color:#7a5a00;font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:99px;margin-left:8px}
+.app-grid{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:20px;padding:20px clamp(12px,3vw,32px) 90px;max-width:1500px;margin:0 auto}
+.panel-form{display:flex;flex-direction:column;gap:14px;min-width:0}
+.bloque{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.bloque>summary,.bloque>h3{font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;list-style:none}
+.bloque>h3{cursor:default;margin-bottom:10px}
+.bloque>summary::after{content:"▾";float:right;color:var(--muted)}
+.bloque[open]>summary{margin-bottom:6px}
+.logo-zona{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.logo-prev{width:130px;height:62px;border:2px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);overflow:hidden;background:#fafcff}
+.logo-prev img{max-width:100%;max-height:100%}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.tab b{display:block;font-size:12px;letter-spacing:.08em;color:var(--blue)}
+.tab span{font-size:14px;font-weight:600;color:var(--navy)}
+.tab[aria-selected=true]{border-color:var(--blue);background:var(--sky-l)}
+.ayuda{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.fila{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fbfdff;position:relative}
+.fila .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fila .g label.f{margin:0 0 2px;font-size:12px}
+.fila .quitar{position:absolute;right:6px;top:4px;border:0;background:none;color:var(--muted);font-size:20px}
+.fila .quitar:hover{color:var(--err)}
+.panel-prev{min-width:0}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+#prev-wrap{overflow:hidden;position:relative}
+.hoja{background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;padding:44px 52px;box-shadow:0 6px 30px rgba(11,37,69,.18);transform-origin:top left;position:relative;overflow:hidden}
+.hoja.portrait{width:816px;min-height:1056px}
+.hoja.landscape{width:1056px;min-height:816px}
+.hoja.demo::before{content:"MUESTRA";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-28deg);font-size:130px;font-weight:800;color:rgba(11,37,69,.08);letter-spacing:.1em;pointer-events:none;white-space:nowrap}
+.hoja .cab{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:16px}
+.hoja .cab img{max-height:56px;max-width:190px}
+.hoja .cab .rs{text-align:right;font-weight:700;font-size:13px}
+.hoja .cab .rs small{display:block;font-weight:400;color:#666;font-size:11px}
+.hoja h1.ti{font-size:16px;text-align:center;margin:6px 0 14px;font-weight:800}
+.hoja h2.h2{font-size:13.5px;margin:16px 0 6px;font-weight:800}
+.hoja p{margin:0 0 9px;text-align:justify}
+.hoja p.nota{font-size:11.5px;font-style:italic;color:#444}
+.hoja ul{margin:0 0 10px;padding-left:22px}
+.hoja li{margin-bottom:3px}
+.hoja table{width:100%;border-collapse:collapse;margin:0 0 12px;table-layout:fixed}
+.hoja td,.hoja th{border:1px solid #7f8a99;padding:5px 7px;vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere}
+.hoja th{background:#e9edf3;font-size:11.5px;text-align:center}
+.hoja td.k{background:#f2f4f7;font-weight:700;width:36%}
+.hoja tr.vac td{height:26px}
+.hoja .firmas{display:flex;gap:46px;margin-top:52px;page-break-inside:avoid;break-inside:avoid}
+.hoja .firmas div{flex:1;text-align:center;border-top:1.5px solid #111;padding-top:5px;font-size:12px}
+.hoja .firmas b{display:block;min-height:15px}
+.hoja .firmas small{color:#555}
+.hoja .pie-doc{margin-top:28px;text-align:center;font-size:10px;color:#888}
+#zona-impresion{display:none}
+.vacio{padding:60px 16px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;z-index:80;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
+.cargando{position:fixed;inset:0;background:rgba(244,248,252,.85);display:grid;place-items:center;z-index:70;font-weight:700;color:var(--navy)}
+.cargando::after{content:"";width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:g 1s linear infinite;margin-left:12px}
+.cargando{grid-auto-flow:column;justify-content:center}
+@keyframes g{to{transform:rotate(360deg)}}
+.config-aviso{background:#fff4d6;color:#7a5a00;padding:10px 16px;text-align:center;font-size:14px}
+
+@media (min-width:901px){
+  .panel-prev{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding-bottom:12px}
+}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr}
+  .mock{display:none}
+  .app-grid{grid-template-columns:1fr}
+  .top nav a.ocultar-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media print{
+  body>*:not(#zona-impresion){display:none!important}
+  #zona-impresion{display:block!important}
+  #zona-impresion .hoja{box-shadow:none;width:auto!important;min-height:0!important;padding:0!important;transform:none!important;font-size:11.5pt;overflow:visible}
+  #zona-impresion .hoja .cab{margin-top:0}
+  .hoja tr{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body class="sin-venta">
+
+<div class="config-aviso" id="aviso-config" hidden>La plataforma todavía no está conectada. Pega la URL de tu aplicación web de Apps Script en <code>API_URL</code> (ver LEEME).</div>
+
+<!-- ======================= LANDING ======================= -->
+<div id="vista-landing">
+  <header class="top">
+    <a class="marca" href="../" aria-label="RHINOBUILD, volver al sitio"><img src="../assets/rhinobuild-logo-white.png" alt="RHINOBUILD" height="34"></a>
+    <nav>
+      <a href="#incluye" class="ocultar-m">Qué incluye</a>
+      <a href="#faq" class="ocultar-m">Preguntas</a>
+      <button type="button" id="nav-codigo" class="solo-api">Ya tengo mi código</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="kicker">Seguridad e higiene · Para tu negocio</span>
+        <h1>Tus formatos de seguridad e higiene, listos para firmar</h1>
+        <p class="lead">Captura los datos de tu empresa una sola vez, sube tu logotipo y descarga cada formato en Word o PDF, ya llenos y con tu marca.</p>
+        <div class="cta">
+          <button class="btn pri solo-venta" type="button" id="cta-comprar">Comprar acceso · <span class="js-precio">$—</span></button>
+          <a class="btn pri solo-pronto" id="cta-avisame" href="mailto:contacto@rhinobuild.org?subject=Av%C3%ADsenme%20cuando%20est%C3%A9n%20listos%20los%20Formatos%20de%20Seguridad%20e%20Higiene&body=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20est%C3%A9n%20disponibles.">Avísame cuando esté disponible</a>
+          <button class="btn sec solo-api" type="button" id="cta-demo">Probar demo gratis</button>
+        </div>
+        <div class="mini">Pago único · Para 1 empresa · Hasta 3 dispositivos · Descargas ilimitadas</div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="hoja-m m1"><div class="lg"><b>TU LOGO</b><span></span></div><div class="tt"></div><div class="tb"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+        <div class="hoja-m m2"><div class="lg"><b>TU LOGO</b><span></span></div><div class="tt"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="tb"><div></div><div></div><div></div><div></div></div><div class="ln"></div><div class="ln s"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-w" id="incluye">
+    <h2>Qué incluye</h2>
+    <p class="sub">Los formatos más solicitados para comprobar que tu centro de trabajo cumple con lo básico. Cada uno se llena con tus datos y se descarga con tu logotipo.</p>
+    <div class="cards">
+      <div class="card"><span class="cod">CSH-01</span><h3>Acta de constitución de la Comisión de Seguridad e Higiene</h3><p>Integrantes, funciones y firmas. Basada en la NOM-019-STPS-2011.</p></div>
+      <div class="card"><span class="cod">CSH-02</span><h3>Designación del responsable de seguridad y salud</h3><p>Nombra a quien lleva los servicios preventivos y define sus funciones.</p></div>
+      <div class="card"><span class="cod">CSH-03</span><h3>Política de prevención de riesgos psicosociales</h3><p>Compromisos y mecanismo de quejas. Basada en la NOM-035-STPS-2018.</p></div>
+      <div class="card"><span class="cod">CSH-04</span><h3>Registro de entrega y reposición de EPP</h3><p>Control con firma de recibido, para imprimir o llenar. Basado en la NOM-017-STPS-2008.</p></div>
+    </div>
+  </section>
+
+  <section class="sec-w" style="padding-top:0">
+    <h2>Cómo funciona</h2>
+    <p class="sub">Sin instalar nada. Funciona desde tu computadora o tu celular.</p>
+    <div class="pasos">
+      <div class="paso"><b>Compra tu acceso</b><span>Recibes un código por correo en cuanto se confirma tu pago.</span></div>
+      <div class="paso"><b>Captura tus datos</b><span>Razón social, domicilio, RFC y tu logotipo. Se guardan en tu navegador.</span></div>
+      <div class="paso"><b>Descarga o imprime</b><span>Elige Word o PDF. Cada formato sale listo para firmar.</span></div>
+    </div>
+  </section>
+
+  <section class="sec-w solo-pronto" style="padding-top:0">
+    <div class="precio-box">
+      <div>
+        <div class="p" style="font-size:clamp(30px,4.6vw,44px)">Disponible muy pronto</div>
+        <ul><li>Los 4 formatos, sin límite de descargas</li><li>Word y PDF con tu logotipo</li><li>Pago único para tu empresa</li></ul>
+      </div>
+      <a class="btn pri" href="mailto:contacto@rhinobuild.org?subject=Av%C3%ADsenme%20cuando%20est%C3%A9n%20listos%20los%20Formatos%20de%20Seguridad%20e%20Higiene&body=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20est%C3%A9n%20disponibles.">Avísame</a>
+    </div>
+  </section>
+
+  <section class="sec-w solo-venta" style="padding-top:0">
+    <div class="precio-box">
+      <div>
+        <div class="p"><span class="js-precio">$—</span> <small>MXN · pago único</small></div>
+        <ul><li>Los 4 formatos, sin límite de descargas</li><li>Word y PDF con tu logotipo</li><li>Funciona en hasta 3 dispositivos</li></ul>
+      </div>
+      <button class="btn pri" type="button" id="cta-comprar2">Comprar acceso</button>
+    </div>
+  </section>
+
+  <section class="sec-w" id="faq" style="padding-top:0">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub"></p>
+    <details class="faq"><summary>¿Guardan los datos de mi empresa?</summary><p>No. Lo que escribes en los formatos y tu logotipo se quedan en tu navegador y no se envían a nuestros servidores. Solo guardamos los datos de tu compra: nombre, correo y empresa.</p></details>
+    <details class="faq"><summary>¿Puedo editar el documento?</summary><p>Sí. Si lo descargas en Word, lo puedes modificar como cualquier documento.</p></details>
+    <details class="faq"><summary>¿Los formatos son válidos ante la autoridad?</summary><p>Son modelos de uso general basados en las normas oficiales mexicanas aplicables. Cada centro de trabajo es distinto, así que revisa que correspondan a tu situación antes de firmarlos. No sustituyen la asesoría de un especialista en seguridad y salud en el trabajo.</p></details>
+    <details class="faq"><summary>¿Cuándo recibo mi código?</summary><p>Con pago por tarjeta, al confirmarse el pago. Con transferencia, en cuanto verificamos tu comprobante en horario hábil.</p></details>
+    <details class="faq"><summary>¿Puedo usar mi código en varias computadoras?</summary><p>Sí, hasta en 3 dispositivos, siempre para la misma empresa.</p></details>
+  </section>
+
+  <footer class="pie">Creado por <b>RHINOBUILD</b> · <a id="pie-contacto" href="mailto:contacto@rhinobuild.org">contacto</a> · <a href="../">Volver al sitio</a></footer>
+</div>
+
+<!-- ======================= APLICACIÓN ======================= -->
+<div id="vista-app" hidden>
+  <header class="top">
+    <a class="marca" href="#" aria-label="RHINOBUILD"><img src="../assets/rhinobuild-logo-white.png" alt="RHINOBUILD" height="34"></a>
+    <nav><button type="button" id="btn-salir">Salir</button></nav>
+  </header>
+  <div class="appbar">
+    <div><span class="em" id="app-empresa">Formatos de Seguridad e Higiene</span><span class="badge-demo" id="badge-demo" hidden>DEMO</span></div>
+    <div id="app-demo-acc" hidden><button class="btn pri sm solo-venta" type="button" id="demo-comprar">Comprar acceso completo</button> <button class="btn line sm" type="button" id="demo-ejemplo">Usar datos de ejemplo</button></div>
+  </div>
+  <div class="app-grid">
+    <aside class="panel-form">
+      <details class="bloque" open id="bl-empresa">
+        <summary>1. Datos de tu empresa</summary>
+        <p class="ayuda">Los capturas una sola vez; se usan en todos los formatos y quedan guardados solo en este navegador.</p>
+        <div class="logo-zona">
+          <div class="logo-prev" id="logo-prev">Sin logotipo</div>
+          <div>
+            <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button class="btn line sm" type="button" id="logo-btn">Subir logotipo</button>
+            <button class="btn line sm" type="button" id="logo-quitar" hidden>Quitar</button>
+          </div>
+        </div>
+        <div id="campos-globales"></div>
+      </details>
+      <div class="bloque">
+        <h3>2. Elige el formato</h3>
+        <div class="tabs" id="tabs" role="tablist"></div>
+      </div>
+      <div class="bloque" id="bl-campos">
+        <h3>3. Datos de este formato</h3>
+        <div id="campos"></div>
+      </div>
+    </aside>
+    <section class="panel-prev">
+      <div class="acciones">
+        <button class="btn pri sm" type="button" id="btn-docx">⬇ Word (.docx)</button>
+        <button class="btn pri sm" type="button" id="btn-pdf">⬇ PDF</button>
+        <button class="btn line sm" type="button" id="btn-imprimir">🖨 Imprimir</button>
+      </div>
+      <div id="prev-wrap"><div id="hoja" class="hoja portrait"></div></div>
+    </section>
+  </div>
+</div>
+<div id="zona-impresion"></div>
+
+<!-- ======================= MODALES ======================= -->
+<div class="velo" id="modal-compra" hidden role="dialog" aria-modal="true" aria-labelledby="mc-t">
+  <div class="modal">
+    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <div id="mc-paso1">
+      <h3 id="mc-t">Comprar acceso</h3>
+      <p class="s"><span class="js-precio">$—</span> MXN · pago único · 1 empresa</p>
+      <label class="f" for="c-nombre">Tu nombre</label>
+      <input class="i" id="c-nombre" autocomplete="name" maxlength="120">
+      <label class="f" for="c-correo">Correo (ahí te enviamos tu código)</label>
+      <input class="i" id="c-correo" type="email" autocomplete="email" maxlength="160">
+      <label class="f" for="c-empresa">Nombre de tu empresa</label>
+      <input class="i" id="c-empresa" autocomplete="organization" maxlength="160">
+      <label class="f" for="c-wa">WhatsApp (opcional)</label>
+      <input class="i" id="c-wa" type="tel" autocomplete="tel" maxlength="30">
+      <div id="c-metodos"></div>
+      <div class="aviso err" id="c-error" hidden></div>
+      <div class="acciones-m"><button class="btn pri" type="button" id="c-enviar">Continuar</button></div>
+    </div>
+    <div id="mc-paso2" hidden>
+      <h3>Realiza tu transferencia</h3>
+      <p class="s">Pedido <b id="p-id"></b>. También te enviamos estos datos por correo.</p>
+      <div class="datos-pago" id="p-datos"></div>
+      <div class="aviso info">Después de pagar, responde el correo que te enviamos con tu comprobante<span id="p-wa"></span>. En cuanto lo confirmemos recibirás tu código de acceso.</div>
+      <div class="acciones-m"><button class="btn line" type="button" data-cerrar>Listo</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="velo" id="modal-codigo" hidden role="dialog" aria-modal="true" aria-labelledby="mk-t">
+  <div class="modal">
+    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h3 id="mk-t">Ingresa tu código</h3>
+    <p class="s">Lo recibiste por correo. Tiene este formato: SYH-XXXX-XXXX-XXXX</p>
+    <label class="f" for="k-codigo">Código de acceso</label>
+    <input class="i" id="k-codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="SYH-XXXX-XXXX-XXXX">
+    <div class="aviso err" id="k-error" hidden></div>
+    <div class="acciones-m"><button class="btn pri" type="button" id="k-entrar">Entrar</button></div>
+  </div>
+</div>
+
+<div class="velo" id="modal-stripe" hidden role="dialog" aria-modal="true" aria-labelledby="ms-t">
+  <div class="modal">
+    <h3 id="ms-t">Pago</h3>
+    <div id="ms-cuerpo"></div>
+    <div class="acciones-m" id="ms-acc"></div>
+  </div>
+</div>
+
+<div class="velo" id="modal-demo" hidden role="dialog" aria-modal="true" aria-labelledby="md-t">
+  <div class="modal">
+    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h3 id="md-t">Esto es una muestra</h3>
+    <p class="s solo-venta">En la demo puedes llenar y ver el formato, pero no descargarlo. Compra tu acceso para descargar en Word o PDF con tu logotipo.</p>
+    <p class="s solo-pronto">En la demo puedes llenar y ver el formato, pero no descargarlo. La descarga en Word y PDF se habilita con el acceso completo, que estará disponible muy pronto.</p>
+    <div class="acciones-m"><button class="btn pri solo-venta" type="button" id="md-comprar">Comprar acceso</button><button class="btn line" type="button" data-cerrar>Seguir probando</button></div>
+  </div>
+</div>
+
+<div class="cargando" id="cargando" hidden>Un momento…</div>
+
+<script>
+/* =========================================================================
+   CONFIGURACIÓN — pega aquí la URL de tu aplicación web de Apps Script
+   ========================================================================= */
+const API_URL = 'PEGA_AQUI_LA_URL_DE_TU_APLICACION_WEB';
+const CDN = {
+  docx: 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js',
+  pdfmake: 'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js',
+  vfs: 'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js'
+};
+/* ========================================================================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const BLANK = '________________';
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const GLOBALES = [
+  { id: 'razon_social', label: 'Razón social o nombre del centro de trabajo', type: 'text' },
+  { id: 'domicilio', label: 'Domicilio', type: 'text' },
+  { id: 'rfc', label: 'RFC', type: 'text', upper: true },
+  { id: 'registro_patronal', label: 'Registro patronal IMSS', type: 'text' },
+  { id: 'giro', label: 'Actividad o giro', type: 'text' },
+  { id: 'num_trabajadores', label: 'Número de trabajadores', type: 'text' },
+  { id: 'num_turnos', label: 'Número de turnos', type: 'text' },
+  { id: 'representante', label: 'Nombre del patrón o representante legal', type: 'text' },
+  { id: 'ciudad', label: 'Ciudad (para “lugar y fecha”)', type: 'text' }
+];
+
+const S = { config: null, plantillas: [], demo: false, codigo: '', empresa: { datos: {}, logo: null }, valores: {}, actual: null };
+
+/* ----------------------------- almacenamiento seguro ----------------------------- */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* sin almacenamiento */ } }
+};
+function deviceId() {
+  let d = store.get('syh_dev');
+  if (!d) {
+    d = 'd' + Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, '0')).join('');
+    store.set('syh_dev', d);
+    if (!store.get('syh_dev')) { // sin almacenamiento: huella estable para no gastar dispositivos
+      const raw = [navigator.userAgent, screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone].join('|');
+      let h = 0; for (const c of raw) h = (h * 31 + c.charCodeAt(0)) | 0;
+      d = 'f' + (h >>> 0).toString(16);
+    }
+  }
+  return d;
+}
+
+/* ---------------------------------- API ---------------------------------- */
+const apiListo = () => API_URL && !API_URL.includes('PEGA_AQUI');
+async function apiGet(params) {
+  const r = await fetch(API_URL + '?' + new URLSearchParams(params));
+  return r.json();
+}
+async function apiPost(body) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+/* ---------------------------------- utilidades ---------------------------------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtPrecio = n => '$' + Number(n).toLocaleString('es-MX');
+function fechaLarga(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? `${+m[3]} de ${MESES[+m[2] - 1]} de ${m[1]}` : (iso || '');
+}
+function toast(msg, ms = 3200) {
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+const cargando = on => { $('#cargando').hidden = !on; };
+const abrir = id => { $(id).hidden = false; const i = $('input', $(id)); if (i) setTimeout(() => i.focus(), 50); };
+const cerrar = id => { $(id).hidden = true; };
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+const cargados = {};
+function cargarScript(src) {
+  return cargados[src] || (cargados[src] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; s.onload = res;
+    s.onerror = () => { delete cargados[src]; rej(new Error('No se pudo cargar una librería. Revisa tu conexión.')); };
+    document.head.appendChild(s);
+  }));
+}
+
+/* ------------------------------- persistencia local ------------------------------- */
+function cargarLocal() {
+  try { const e = JSON.parse(store.get('syh_empresa') || 'null'); if (e) S.empresa = { datos: e.datos || {}, logo: e.logo || null }; } catch (e) { /* ignorar */ }
+  try { const v = JSON.parse(store.get('syh_valores') || 'null'); if (v) S.valores = v; } catch (e) { /* ignorar */ }
+}
+const guardarLocal = debounce(() => {
+  store.set('syh_empresa', JSON.stringify(S.empresa));
+  store.set('syh_valores', JSON.stringify(S.valores));
+}, 400);
+
+/* =============================== LANDING / COMPRA =============================== */
+function ventaAbierta() { return !!(S.config && (S.config.speiActivo || S.config.stripeActivo)); }
+function aplicarModoVenta() {
+  document.body.classList.toggle('sin-venta', !ventaAbierta());
+  document.body.classList.toggle('sin-api', !apiListo());
+}
+async function cargarConfig() {
+  if (!apiListo()) { if (location.hash === '#admin') $('#aviso-config').hidden = false; return; }
+  try {
+    S.config = await apiGet({ action: 'config' });
+    $$('.js-precio').forEach(e => e.textContent = fmtPrecio(S.config.precio));
+    if (S.config.contacto) $('#pie-contacto').href = 'mailto:' + S.config.contacto;
+  } catch (e) { /* se reintenta al comprar */ }
+}
+
+function abrirCompra() {
+  $('#mc-paso1').hidden = false; $('#mc-paso2').hidden = true; $('#c-error').hidden = true;
+  const met = $('#c-metodos'); met.innerHTML = '';
+  const c = S.config;
+  if (!c) { met.innerHTML = '<div class="aviso err">No pudimos conectar con el servidor. Recarga la página e intenta de nuevo.</div>'; }
+  else {
+    let primero = true;
+    const add = (v, t, d) => { met.insertAdjacentHTML('beforeend', `<label class="metodo"><input type="radio" name="metodo" value="${v}" ${primero ? 'checked' : ''}><div><b>${t}</b><span>${d}</span></div></label>`); primero = false; };
+    if (c.stripeActivo) add('stripe', 'Tarjeta, OXXO o transferencia (Stripe)', 'Pago seguro en línea. Recibes tu código al confirmarse el pago.');
+    if (c.speiActivo) add('spei', 'Transferencia SPEI', 'Te damos la CLABE; tu código llega al verificar tu comprobante.');
+    if (primero) met.innerHTML = '<div class="aviso err">Por ahora no hay un método de pago disponible. Escríbenos a ' + esc(c.contacto || '') + '.</div>';
+  }
+  abrir('#modal-compra');
+}
+
+async function enviarPedido() {
+  const err = $('#c-error'); err.hidden = true;
+  const metodo = ($('input[name=metodo]:checked') || {}).value;
+  const datos = { action: 'crearPedido', metodo, nombre: $('#c-nombre').value, correo: $('#c-correo').value, empresa: $('#c-empresa').value, whatsapp: $('#c-wa').value };
+  if (!metodo) { err.textContent = 'Elige un método de pago.'; err.hidden = false; return; }
+  if (!datos.nombre.trim() || !datos.empresa.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(datos.correo.trim())) {
+    err.textContent = 'Revisa tu nombre, tu correo y el nombre de tu empresa.'; err.hidden = false; return;
+  }
+  const btn = $('#c-enviar'); btn.disabled = true; btn.textContent = 'Un momento…';
+  try {
+    const r = await apiPost(datos);
+    if (!r.ok) { err.textContent = r.error || 'No se pudo crear tu pedido.'; err.hidden = false; return; }
+    if (r.url) { location.href = r.url; return; }
+    $('#p-id').textContent = r.pedidoId;
+    $('#p-datos').innerHTML = [['Banco', r.spei.banco], ['CLABE', r.spei.clabe], ['Beneficiario', r.spei.beneficiario], ['Monto', fmtPrecio(r.monto) + ' MXN'], ['Concepto', r.pedidoId]]
+      .map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+    const wa = S.config && S.config.whatsapp;
+    $('#p-wa').innerHTML = wa ? ` o por <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : '';
+    $('#mc-paso1').hidden = true; $('#mc-paso2').hidden = false;
+  } catch (e) {
+    err.textContent = 'No pudimos conectar. Revisa tu internet e intenta de nuevo.'; err.hidden = false;
+  } finally { btn.disabled = false; btn.textContent = 'Continuar'; }
+}
+
+/* ---------------------------- acceso con código ---------------------------- */
+async function entrarConCodigo(codigo, silencioso) {
+  if (!apiListo()) { if (!silencioso) mostrarErrorCodigo('La plataforma no está conectada todavía.'); return false; }
+  if (!silencioso) cargando(true);
+  try {
+    const r = await apiGet({ action: 'plantillas', codigo, device: deviceId() });
+    if (!r.ok) {
+      if (silencioso) { store.del('syh_codigo'); } else mostrarErrorCodigo(r.error || 'Código no válido.');
+      return false;
+    }
+    S.plantillas = r.plantillas; S.demo = !!r.demo; S.codigo = codigo;
+    if (!S.demo) store.set('syh_codigo', codigo);
+    S.nombreEmpresa = r.empresa || '';
+    iniciarApp();
+    return true;
+  } catch (e) {
+    if (!silencioso) mostrarErrorCodigo('No pudimos conectar. Revisa tu internet e intenta de nuevo.');
+    return false;
+  } finally { if (!silencioso) cargando(false); }
+}
+function mostrarErrorCodigo(m) { const e = $('#k-error'); e.textContent = m; e.hidden = false; }
+
+async function revisarRetornoStripe() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('cancelado')) { history.replaceState(null, '', location.pathname); toast('El pago se canceló. Puedes intentarlo de nuevo cuando quieras.'); return true; }
+  const ses = p.get('stripe_session');
+  if (!ses) return false;
+  history.replaceState(null, '', location.pathname);
+  cargando(true);
+  try {
+    const r = await apiGet({ action: 'stripeVerificar', session: ses });
+    cargando(false);
+    const cuerpo = $('#ms-cuerpo'), acc = $('#ms-acc');
+    if (r.ok) {
+      $('#ms-t').textContent = '¡Pago confirmado!';
+      cuerpo.innerHTML = `<p class="s">Este es tu código de acceso. También te lo enviamos por correo.</p><div class="codigo-grande">${esc(r.codigo)}</div>`;
+      acc.innerHTML = '<button class="btn pri" type="button" id="ms-entrar">Entrar a la plataforma</button>';
+      $('#ms-entrar').onclick = async () => { cerrar('#modal-stripe'); await entrarConCodigo(r.codigo, false); };
+    } else {
+      $('#ms-t').textContent = r.pendiente ? 'Estamos esperando tu pago' : 'No pudimos confirmar tu pago';
+      cuerpo.innerHTML = `<p class="s">${esc(r.error || '')}</p>`;
+      acc.innerHTML = '<button class="btn line" type="button" id="ms-cerrar">Entendido</button>';
+      $('#ms-cerrar').onclick = () => cerrar('#modal-stripe');
+    }
+    abrir('#modal-stripe');
+  } catch (e) { cargando(false); toast('No pudimos verificar tu pago. Escríbenos y lo resolvemos.'); }
+  return true;
+}
+
+/* =============================== APLICACIÓN =============================== */
+function iniciarApp() {
+  cerrar('#modal-codigo'); cerrar('#modal-compra');
+  $('#vista-landing').hidden = true; $('#vista-app').hidden = false;
+  $('#badge-demo').hidden = !S.demo; $('#app-demo-acc').hidden = !S.demo;
+  $('#app-empresa').textContent = S.demo ? 'Formatos de Seguridad e Higiene' : (S.nombreEmpresa || 'Formatos de Seguridad e Higiene');
+  cargarLocal();
+  renderGlobales(); renderLogo(); renderTabs();
+  seleccionar(S.plantillas[0].id);
+  window.scrollTo(0, 0);
+}
+function salir() {
+  store.del('syh_codigo'); S.plantillas = []; S.demo = false;
+  $('#vista-app').hidden = true; $('#vista-landing').hidden = false; window.scrollTo(0, 0);
+}
+
+/* ---- logotipo ---- */
+function procesarLogo(file) {
+  if (!file) return;
+  if (file.size > 6 * 1024 * 1024) { toast('El logotipo pesa demasiado. Usa una imagen de menos de 6 MB.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 520, k = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      S.empresa.logo = { data: c.toDataURL('image/png'), w, h };
+      renderLogo(); guardarLocal(); renderPreview();
+    };
+    img.onerror = () => toast('No pudimos leer esa imagen. Prueba con PNG o JPG.');
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function renderLogo() {
+  const l = S.empresa.logo;
+  $('#logo-prev').innerHTML = l ? `<img alt="Tu logotipo" src="${l.data}">` : 'Sin logotipo';
+  $('#logo-quitar').hidden = !l;
+  $('#logo-btn').textContent = l ? 'Cambiar logotipo' : 'Subir logotipo';
+}
+
+/* ---- formularios ---- */
+function inputHtml(c, val) {
+  const id = 'f_' + Math.random().toString(36).slice(2, 8);
+  let ctl;
+  if (c.type === 'textarea') ctl = `<textarea class="i" id="${id}">${esc(val)}</textarea>`;
+  else if (c.type === 'select') ctl = `<select class="i" id="${id}"><option value="">— Elegir —</option>${c.options.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  else ctl = `<input class="i" id="${id}" type="${c.type === 'date' ? 'date' : 'text'}" value="${esc(val)}" ${c.upper ? 'autocapitalize="characters"' : ''} maxlength="200">`;
+  return { id, html: `<label class="f" for="${id}">${esc(c.label)}</label>${ctl}` };
+}
+function renderGlobales() {
+  const box = $('#campos-globales'); box.innerHTML = '';
+  GLOBALES.forEach(c => {
+    const { id, html } = inputHtml(c, S.empresa.datos[c.id] || '');
+    box.insertAdjacentHTML('beforeend', html);
+    $('#' + id).addEventListener('input', e => {
+      let v = e.target.value; if (c.upper) { v = v.toUpperCase(); e.target.value = v; }
+      S.empresa.datos[c.id] = v; guardarLocal(); renderPreview();
+    });
+  });
+}
+function renderTabs() {
+  const t = $('#tabs'); t.innerHTML = '';
+  S.plantillas.forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.dataset.id = p.id; b.setAttribute('role', 'tab');
+    b.innerHTML = `<b>${esc(p.codigo)}</b><span>${esc(p.titulo)}</span>`;
+    b.onclick = () => seleccionar(p.id); t.appendChild(b);
+  });
+}
+function seleccionar(id) {
+  S.actual = S.plantillas.find(p => p.id === id);
+  $$('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
+  S.valores[id] = S.valores[id] || {};
+  renderCampos(); renderPreview();
+}
+function renderCampos() {
+  const tpl = S.actual, vals = S.valores[tpl.id], box = $('#campos'); box.innerHTML = '';
+  tpl.campos.forEach(c => {
+    if (c.type === 'rows') return renderFilas(box, tpl, c, vals);
+    const { id, html } = inputHtml(c, vals[c.id] || '');
+    box.insertAdjacentHTML('beforeend', html);
+    const ev = c.type === 'select' || c.type === 'date' ? 'change' : 'input';
+    $('#' + id).addEventListener(ev, e => { vals[c.id] = e.target.value; guardarLocal(); renderPreview(); });
+    if (c.type !== 'select') $('#' + id).addEventListener('input', e => { vals[c.id] = e.target.value; guardarLocal(); renderPreview(); });
+  });
+}
+function renderFilas(box, tpl, c, vals) {
+  const cont = document.createElement('div');
+  cont.innerHTML = `<label class="f" style="margin-bottom:2px">${esc(c.label)}</label>${c.ayuda ? `<p class="ayuda">${esc(c.ayuda)}</p>` : ''}<div class="lista"></div><button type="button" class="btn line sm add">＋ Agregar renglón</button>`;
+  box.appendChild(cont);
+  if (!Array.isArray(vals[c.id])) vals[c.id] = [];
+  while (vals[c.id].length < (c.min || 0)) vals[c.id].push({});
+  const lista = $('.lista', cont);
+  const pintar = () => {
+    lista.innerHTML = '';
+    vals[c.id].forEach((fila, i) => {
+      const d = document.createElement('div'); d.className = 'fila';
+      d.innerHTML = '<button type="button" class="quitar" aria-label="Quitar renglón">×</button><div class="g"></div>';
+      const g = $('.g', d);
+      c.cols.forEach(col => {
+        const { id, html } = inputHtml(col, fila[col.id] || '');
+        const w = document.createElement('div'); w.innerHTML = html; g.appendChild(w);
+        const ev = col.type === 'select' || col.type === 'date' ? 'change' : 'input';
+        $('#' + id, w).addEventListener(ev, e => { fila[col.id] = e.target.value; guardarLocal(); renderPreview(); });
+      });
+      $('.quitar', d).onclick = () => { vals[c.id].splice(i, 1); pintar(); guardarLocal(); renderPreview(); };
+      lista.appendChild(d);
+    });
+  };
+  pintar();
+  $('.add', cont).onclick = () => { vals[c.id].push({}); pintar(); guardarLocal(); };
+}
+
+/* =============================== MODELO DEL DOCUMENTO =============================== */
+function construirModelo(tpl) {
+  const vals = Object.assign({}, S.empresa.datos, S.valores[tpl.id] || {});
+  const tipos = {}; tpl.campos.forEach(c => tipos[c.id] = c.type);
+  const val = k => { let v = vals[k]; if (Array.isArray(v)) return ''; v = (v == null ? '' : String(v)).trim(); return tipos[k] === 'date' ? fechaLarga(v) : v; };
+  const interp = (t, blank = true) => String(t == null ? '' : t).replace(/\{\{(\w+)\}\}/g, (m, k) => val(k) || (blank ? BLANK : ''));
+  const blocks = [];
+  tpl.bloques.forEach(b => {
+    switch (b.t) {
+      case 'title': case 'h2': case 'p': case 'note': blocks.push({ t: b.t, text: interp(b.text) }); break;
+      case 'ul': blocks.push({ t: 'ul', items: b.items.map(x => interp(x)) }); break;
+      case 'kv': blocks.push({ t: 'kv', rows: b.rows.map(r => [r[0], interp(r[1])]) }); break;
+      case 'rows': {
+        const campo = tpl.campos.find(c => c.id === b.field);
+        const lista = (vals[b.field] || []).filter(r => Object.values(r).some(x => String(x || '').trim()));
+        const rows = lista.map(r => b.cols.map(cid => {
+          if (!cid) return '';
+          const col = campo.cols.find(c => c.id === cid); let v = String(r[cid] || '').trim();
+          return col && col.type === 'date' ? fechaLarga(v) : v;
+        }));
+        while (rows.length < (b.min || 0)) rows.push(b.cols.map(() => ''));
+        blocks.push({ t: 'rows', head: b.head, widths: b.widths, rows }); break;
+      }
+      case 'sign': blocks.push({ t: 'sign', items: b.items.map(i => ({ label: i.label, name: interp(i.name || '', false) })) }); break;
+    }
+  });
+  return { codigo: tpl.codigo, titulo: tpl.titulo, orientacion: tpl.orientacion, blocks, razon: (vals.razon_social || '').trim() };
+}
+
+/* ---- vista previa HTML (también se usa para imprimir) ---- */
+function modeloAHtml(m) {
+  const logo = S.empresa.logo;
+  let h = `<div class="cab">${logo ? `<img alt="" src="${logo.data}">` : '<span></span>'}<div class="rs">${esc(m.razon || '')}<small>${esc(m.codigo)}</small></div></div>`;
+  m.blocks.forEach(b => {
+    if (b.t === 'title') h += `<h1 class="ti">${esc(b.text)}</h1>`;
+    else if (b.t === 'h2') h += `<h2 class="h2">${esc(b.text)}</h2>`;
+    else if (b.t === 'p') h += `<p>${esc(b.text)}</p>`;
+    else if (b.t === 'note') h += `<p class="nota">${esc(b.text)}</p>`;
+    else if (b.t === 'ul') h += `<ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+    else if (b.t === 'kv') h += `<table>${b.rows.map(r => `<tr><td class="k">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+    else if (b.t === 'rows') {
+      const tot = b.widths.reduce((a, x) => a + x, 0);
+      h += `<table><colgroup>${b.widths.map(w => `<col style="width:${(w / tot * 100).toFixed(2)}%">`).join('')}</colgroup><tr>${b.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>` +
+        b.rows.map(r => `<tr class="vac">${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</table>';
+    } else if (b.t === 'sign') h += `<div class="firmas">${b.items.map(i => `<div><b>${esc(i.name)}</b><small>${esc(i.label)}</small></div>`).join('')}</div>`;
+  });
+  return h + `<div class="pie-doc">${esc(m.codigo)} · Generado con RHINOBUILD</div>`;
+}
+function renderPreview() {
+  if (!S.actual) return;
+  const m = construirModelo(S.actual), hoja = $('#hoja');
+  hoja.className = 'hoja ' + (m.orientacion === 'landscape' ? 'landscape' : 'portrait') + (S.demo ? ' demo' : '');
+  hoja.innerHTML = modeloAHtml(m);
+  ajustarEscala();
+}
+function ajustarEscala() {
+  const wrap = $('#prev-wrap'), hoja = $('#hoja'); if (!hoja || $('#vista-app').hidden) return;
+  const w = hoja.classList.contains('landscape') ? 1056 : 816;
+  const k = Math.min(1, wrap.clientWidth / w);
+  hoja.style.transform = `scale(${k})`;
+  wrap.style.height = Math.ceil(hoja.offsetHeight * k) + 'px';
+}
+window.addEventListener('resize', debounce(ajustarEscala, 100));
+
+/* =============================== DESCARGAS =============================== */
+function nombreArchivo(m, ext) { return `${m.codigo}_${slug(m.titulo).slice(0, 28)}${m.razon ? '_' + slug(m.razon) : ''}.${ext}`; }
+function bajar(blob, nombre) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function bloqueoDemo() { if (S.demo) { abrir('#modal-demo'); return true; } return false; }
+function avisarFaltantes(m) {
+  const falta = !m.razon;
+  if (falta) toast('Ojo: faltan datos de tu empresa. Se imprimirán líneas en blanco para llenarlas a mano.', 4200);
+}
+const aBytes = dataUrl => Uint8Array.from(atob(dataUrl.split(',')[1]), c => c.charCodeAt(0));
+
+/* ---- Word ---- */
+async function descargarDocx() {
+  if (bloqueoDemo()) return;
+  const btn = $('#btn-docx'); btn.disabled = true;
+  try {
+    await cargarScript(CDN.docx);
+    const m = construirModelo(S.actual); avisarFaltantes(m);
+    const blob = await window.docx.Packer.toBlob(construirDocx(m));
+    bajar(blob, nombreArchivo(m, 'docx'));
+  } catch (e) { toast(e.message || 'No se pudo generar el Word.'); } finally { btn.disabled = false; }
+}
+function construirDocx(m) {
+  const D = window.docx, land = m.orientacion === 'landscape', W = land ? 14040 : 10440;
+  const FONT = 'Arial', TXT = 20, logo = S.empresa.logo;
+  const borde = (c = '8A94A3', sz = 4) => ({ style: D.BorderStyle.SINGLE, size: sz, color: c });
+  const sinBorde = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+  const bordesTabla = { top: borde(), bottom: borde(), left: borde(), right: borde(), insideHorizontal: borde(), insideVertical: borde() };
+  const run = (t, o = {}) => new D.TextRun(Object.assign({ text: t, font: FONT, size: TXT }, o));
+  const celda = (t, o = {}) => new D.TableCell({
+    width: { size: o.w, type: D.WidthType.DXA },
+    shading: o.fill ? { type: D.ShadingType.CLEAR, fill: o.fill, color: 'auto' } : undefined,
+    margins: { top: 70, bottom: 70, left: 110, right: 110 },
+    verticalAlign: D.VerticalAlign.CENTER,
+    children: [new D.Paragraph({ alignment: o.center ? D.AlignmentType.CENTER : D.AlignmentType.LEFT, children: [run(t, { bold: !!o.bold, size: o.size || TXT })] })]
+  });
+  const kids = [];
+  m.blocks.forEach(b => {
+    if (b.t === 'title') kids.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { before: 60, after: 240 }, children: [run(b.text, { bold: true, size: 26 })] }));
+    else if (b.t === 'h2') kids.push(new D.Paragraph({ spacing: { before: 260, after: 100 }, keepNext: true, children: [run(b.text, { bold: true, size: 22 })] }));
+    else if (b.t === 'p') kids.push(new D.Paragraph({ alignment: D.AlignmentType.JUSTIFIED, spacing: { after: 140 }, children: [run(b.text)] }));
+    else if (b.t === 'note') kids.push(new D.Paragraph({ spacing: { after: 140 }, children: [run(b.text, { italics: true, size: 18, color: '555555' })] }));
+    else if (b.t === 'ul') b.items.forEach((i, n) => kids.push(new D.Paragraph({ bullet: { level: 0 }, spacing: { after: n === b.items.length - 1 ? 160 : 50 }, children: [run(i)] })));
+    else if (b.t === 'kv') {
+      const w1 = Math.round(W * 0.36), w2 = W - w1;
+      kids.push(new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: [w1, w2], layout: D.TableLayoutType.FIXED, borders: bordesTabla,
+        rows: b.rows.map(r => new D.TableRow({ cantSplit: true, children: [celda(r[0], { w: w1, fill: 'F2F4F7', bold: true }), celda(r[1], { w: w2 })] })) }));
+      kids.push(new D.Paragraph({ spacing: { after: 120 }, children: [] }));
+    } else if (b.t === 'rows') {
+      const tot = b.widths.reduce((a, x) => a + x, 0), ws = b.widths.map(x => Math.round(W * x / tot));
+      kids.push(new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: ws, layout: D.TableLayoutType.FIXED, borders: bordesTabla,
+        rows: [
+          new D.TableRow({ tableHeader: true, cantSplit: true, children: b.head.map((h, i) => celda(h, { w: ws[i], fill: 'E9EDF3', bold: true, center: true, size: 17 })) }),
+          ...b.rows.map(r => new D.TableRow({ cantSplit: true, height: { value: 380, rule: D.HeightRule.ATLEAST }, children: r.map((c, i) => celda(c, { w: ws[i], size: 18 })) }))
+        ] }));
+      kids.push(new D.Paragraph({ spacing: { after: 120 }, children: [] }));
+    } else if (b.t === 'sign') {
+      const n = b.items.length, cw = Math.floor(W / n);
+      kids.push(new D.Paragraph({ spacing: { before: 500 }, children: [] }));
+      kids.push(new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: b.items.map(() => cw), layout: D.TableLayoutType.FIXED,
+        borders: { top: sinBorde, bottom: sinBorde, left: sinBorde, right: sinBorde, insideHorizontal: sinBorde, insideVertical: sinBorde },
+        rows: [new D.TableRow({ cantSplit: true, children: b.items.map(i => new D.TableCell({
+          width: { size: cw, type: D.WidthType.DXA }, margins: { left: 300, right: 300 },
+          borders: { top: sinBorde, bottom: sinBorde, left: sinBorde, right: sinBorde },
+          children: [
+            new D.Paragraph({ alignment: D.AlignmentType.CENTER, border: { top: { style: D.BorderStyle.SINGLE, size: 8, color: '111111', space: 4 } }, spacing: { before: 700 }, children: [run(i.name || ' ', { bold: true })] }),
+            new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [run(i.label, { size: 18, color: '555555' })] })
+          ] })) })] }));
+    }
+  });
+  const hijosCab = [];
+  if (logo) {
+    const alto = 52, ancho = Math.round(logo.w * alto / logo.h);
+    hijosCab.push(new D.ImageRun({ data: aBytes(logo.data), transformation: { width: Math.min(ancho, 190), height: Math.min(ancho, 190) === ancho ? alto : Math.round(logo.h * 190 / logo.w) }, type: 'png' }));
+  }
+  hijosCab.push(run('\t' + (m.razon || ''), { bold: true }));
+  const cab = new D.Header({ children: [new D.Paragraph({
+    tabStops: [{ type: D.TabStopType.RIGHT, position: W }],
+    border: { bottom: { style: D.BorderStyle.SINGLE, size: 12, color: '222222', space: 6 } },
+    children: hijosCab })] });
+  const gris = { font: FONT, size: 16, color: '777777' };
+  const pie = new D.Footer({ children: [new D.Paragraph({ style: 'Pie', alignment: D.AlignmentType.CENTER, children: [
+    new D.TextRun(Object.assign({ text: `${m.codigo} · Generado con RHINOBUILD · Página ` }, gris)),
+    new D.TextRun(Object.assign({ children: [D.PageNumber.CURRENT] }, gris)),
+    new D.TextRun(Object.assign({ text: ' de ' }, gris)),
+    new D.TextRun(Object.assign({ children: [D.PageNumber.TOTAL_PAGES] }, gris))
+  ] })] });
+  return new D.Document({
+    creator: 'RHINOBUILD', title: m.titulo,
+    styles: { default: { document: { run: { font: FONT, size: TXT } } }, paragraphStyles: [{ id: 'Pie', name: 'Pie', basedOn: 'Normal', run: { font: FONT, size: 16, color: '777777' } }] },
+    sections: [{
+      properties: { page: { size: { width: 12240, height: 15840, orientation: land ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
+        margin: { top: 1500, right: 900, bottom: 1000, left: 900, header: 500, footer: 450 } } },
+      headers: { default: cab }, footers: { default: pie }, children: kids
+    }]
+  });
+}
+
+/* ---- PDF ---- */
+async function descargarPdf() {
+  if (bloqueoDemo()) return;
+  const btn = $('#btn-pdf'); btn.disabled = true;
+  try {
+    await cargarScript(CDN.pdfmake); await cargarScript(CDN.vfs);
+    const m = construirModelo(S.actual); avisarFaltantes(m);
+    window.pdfMake.createPdf(construirPdf(m)).download(nombreArchivo(m, 'pdf'));
+  } catch (e) { toast(e.message || 'No se pudo generar el PDF.'); } finally { setTimeout(() => { btn.disabled = false; }, 600); }
+}
+function construirPdf(m) {
+  const land = m.orientacion === 'landscape', logo = S.empresa.logo;
+  const layout = { hLineWidth: () => 0.6, vLineWidth: () => 0.6, hLineColor: () => '#8a94a3', vLineColor: () => '#8a94a3', paddingTop: () => 4, paddingBottom: () => 4, paddingLeft: () => 6, paddingRight: () => 6 };
+  const anchoUtil = land ? 792 - 80 : 612 - 80;
+  const content = [];
+  m.blocks.forEach(b => {
+    if (b.t === 'title') content.push({ text: b.text, alignment: 'center', bold: true, fontSize: 13, margin: [0, 2, 0, 12] });
+    else if (b.t === 'h2') content.push({ text: b.text, bold: true, fontSize: 11, margin: [0, 12, 0, 5], keepWithNext: true });
+    else if (b.t === 'p') content.push({ text: b.text, alignment: 'justify', margin: [0, 0, 0, 7] });
+    else if (b.t === 'note') content.push({ text: b.text, italics: true, fontSize: 8.5, color: '#555555', margin: [0, 0, 0, 7] });
+    else if (b.t === 'ul') content.push({ ul: b.items, margin: [4, 0, 0, 8], markerColor: '#222222' });
+    else if (b.t === 'kv') content.push({ table: { widths: ['36%', '*'], body: b.rows.map(r => [{ text: r[0], bold: true, fillColor: '#f2f4f7' }, { text: r[1] }]) }, layout, margin: [0, 0, 0, 10] });
+    else if (b.t === 'rows') {
+      const tot = b.widths.reduce((a, x) => a + x, 0);
+      content.push({ table: { headerRows: 1, dontBreakRows: true, widths: b.widths.map(w => (w / tot * 100).toFixed(2) + '%'),
+        heights: i => i === 0 ? 0 : 11,
+        body: [b.head.map(h => ({ text: h, bold: true, fontSize: 8.5, alignment: 'center', fillColor: '#e9edf3' })), ...b.rows.map(r => r.map(c => ({ text: c || ' ', fontSize: 9 })))] }, layout, margin: [0, 0, 0, 10] });
+    } else if (b.t === 'sign') {
+      content.push({ unbreakable: true, margin: [0, 30, 0, 0], columns: b.items.map(i => ({ width: '*', stack: [
+        { canvas: [{ type: 'line', x1: 8, y1: 0, x2: Math.floor(anchoUtil / b.items.length) - 22, y2: 0, lineWidth: 1 }] },
+        { text: i.name || ' ', bold: true, alignment: 'center', margin: [0, 4, 0, 0] },
+        { text: i.label, alignment: 'center', fontSize: 8.5, color: '#555555' }] })), columnGap: 14 });
+    }
+  });
+  const cabCols = [];
+  cabCols.push(logo ? { image: 'logo', fit: [150, 46], width: 160 } : { text: '', width: 160 });
+  cabCols.push({ text: m.razon || '', alignment: 'right', bold: true, fontSize: 10, margin: [0, 10, 0, 0] });
+  return {
+    pageSize: 'LETTER', pageOrientation: land ? 'landscape' : 'portrait', pageMargins: [40, 84, 40, 46],
+    info: { title: m.titulo, creator: 'RHINOBUILD' },
+    defaultStyle: { fontSize: 10, lineHeight: 1.12 },
+    images: logo ? { logo: logo.data } : {},
+    header: { margin: [40, 24, 40, 0], stack: [{ columns: cabCols }, { canvas: [{ type: 'line', x1: 0, y1: 6, x2: anchoUtil, y2: 6, lineWidth: 1.5 }] }] },
+    footer: (p, n) => ({ text: `${m.codigo} · Generado con RHINOBUILD · Página ${p} de ${n}`, alignment: 'center', fontSize: 8, color: '#777777', margin: [0, 14, 0, 0] }),
+    content
+  };
+}
+
+/* ---- imprimir ---- */
+function imprimir() {
+  if (bloqueoDemo()) return;
+  const m = construirModelo(S.actual); avisarFaltantes(m);
+  const z = $('#zona-impresion');
+  z.innerHTML = `<div class="hoja ${m.orientacion}">${modeloAHtml(m)}</div>`;
+  let st = $('#pagestyle'); if (!st) { st = document.createElement('style'); st.id = 'pagestyle'; document.head.appendChild(st); }
+  st.textContent = `@page{size:letter ${m.orientacion};margin:14mm}`;
+  const limpiar = () => { z.innerHTML = ''; window.removeEventListener('afterprint', limpiar); };
+  window.addEventListener('afterprint', limpiar);
+  setTimeout(() => window.print(), 80);
+}
+
+/* ---- datos de ejemplo (demo) ---- */
+function datosEjemplo() {
+  Object.assign(S.empresa.datos, { razon_social: 'Abarrotes La Esperanza S.A. de C.V.', domicilio: 'Calle Hidalgo 123, Col. Centro, Cabo San Lucas, B.C.S.', rfc: 'AEE010203AB1', registro_patronal: 'A1234567890', giro: 'Comercio al por menor de abarrotes', num_trabajadores: '12', num_turnos: '1', representante: 'María Fernanda López Ruiz', ciudad: 'Cabo San Lucas, B.C.S.' });
+  renderGlobales(); renderPreview(); guardarLocal(); toast('Datos de ejemplo cargados.');
+}
+
+/* =============================== EVENTOS =============================== */
+function eventos() {
+  $$('#cta-comprar,#cta-comprar2,#demo-comprar,#md-comprar').forEach(b => b.addEventListener('click', () => { cerrar('#modal-demo'); abrirCompra(); }));
+  $('#cta-demo').onclick = () => entrarConCodigo('DEMO', false);
+  $('#nav-codigo').onclick = () => { $('#k-error').hidden = true; abrir('#modal-codigo'); };
+  $('#k-entrar').onclick = () => { const c = $('#k-codigo').value.trim(); if (!c) return mostrarErrorCodigo('Escribe tu código de acceso.'); entrarConCodigo(c, false); };
+  $('#k-codigo').addEventListener('keydown', e => { if (e.key === 'Enter') $('#k-entrar').click(); });
+  $('#c-enviar').onclick = enviarPedido;
+  $$('[data-cerrar]').forEach(b => b.addEventListener('click', () => { $$('.velo').forEach(v => { if (v.id !== 'modal-stripe') v.hidden = true; }); }));
+  $$('.velo').forEach(v => v.addEventListener('mousedown', e => { if (e.target === v && v.id !== 'modal-stripe') v.hidden = true; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.velo').forEach(v => { if (v.id !== 'modal-stripe') v.hidden = true; }); });
+  $('#btn-salir').onclick = salir;
+  $('#logo-btn').onclick = () => $('#logo-file').click();
+  $('#logo-file').onchange = e => { procesarLogo(e.target.files[0]); e.target.value = ''; };
+  $('#logo-quitar').onclick = () => { S.empresa.logo = null; renderLogo(); guardarLocal(); renderPreview(); };
+  $('#btn-docx').onclick = descargarDocx;
+  $('#btn-pdf').onclick = descargarPdf;
+  $('#btn-imprimir').onclick = imprimir;
+  $('#demo-ejemplo').onclick = datosEjemplo;
+}
+
+(async function init() {
+  eventos();
+  await cargarConfig();
+  aplicarModoVenta();
+  if (apiListo() && await revisarRetornoStripe()) return;
+  const guardado = store.get('syh_codigo');
+  if (guardado && apiListo()) { cargando(true); await entrarConCodigo(guardado, true); cargando(false); }
+})();
+</script>
+</body>
+</html>
