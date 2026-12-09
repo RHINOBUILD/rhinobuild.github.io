@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reporte mensual de ventas</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<style>
+:root{--r:#c3002f;--g:#f4f4f5;--l:#ddd}
+*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;color:#222;background:var(--g)}
+header{background:var(--r);color:#fff;padding:16px 24px;font-size:20px;font-weight:bold}
+main{max-width:980px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid var(--l);border-radius:8px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px;color:var(--r)}
+label{display:inline-block;margin:0 14px 8px 0}input[type=text],textarea{padding:7px;border:1px solid #bbb;border-radius:4px;font:inherit}
+textarea{width:100%;min-height:56px}
+button{background:var(--r);color:#fff;border:0;border-radius:5px;padding:9px 16px;cursor:pointer;margin:0 6px 6px 0;font-weight:bold}
+button.s{background:#555}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0}
+th,td{border:1px solid var(--l);padding:4px 6px;text-align:center}th{background:#e9e9ec}td:first-child{text-align:left}
+td[contenteditable]{min-width:60px;background:#fffdf2}
+details{border-top:1px solid var(--l);padding:8px 0}summary{cursor:pointer;font-weight:bold}
+.warn{background:#fff6dd;padding:6px 8px;border-radius:4px;margin:4px 0;display:block}
+#report{background:#fff;padding:28px;border:1px solid var(--l)}#report h1{text-align:center;color:var(--r)}
+#report h3{border-bottom:2px solid var(--r);padding-bottom:3px;margin-top:26px}#report img{max-width:100%}
+.block{break-inside:avoid}#report h3{break-after:avoid}
+@media print{header,.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}#report{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header>Reporte mensual de ventas</header>
+<main>
+<div class="noprint">
+<div class="card"><h2>Licencia</h2>
+<label>Clave <input type="text" id="clave" size="26" autocomplete="off"></label><button id="activar">Activar</button><div id="lic">Escribe tu clave para generar reportes.</div></div>
+<div class="card"><h2>1. Datos del reporte</h2>
+<label>Agencia / sucursal <input type="text" id="agencia"></label>
+<label>Departamento <input type="text" id="depto" value="VENTAS"></label>
+<label>Mes y año <input type="text" id="mes" placeholder="NOVIEMBRE 2026"></label>
+<label>Elaboró <input type="text" id="autor"></label>
+<label>Logotipo <input type="file" id="logo" accept="image/png,image/jpeg"></label></div>
+<div class="card"><h2>2. Excel de facturación del mes</h2>
+<input type="file" id="file" accept=".xlsx,.xls"><div id="status"></div><div id="review"></div></div>
+<div class="card"><h2>3. Información complementaria (opcional)</h2>
+<p>Puedes copiar celdas de Excel y pegarlas en la primera casilla amarilla. Las secciones vacías no salen en el reporte.</p><div id="extra"></div></div>
+<div class="card"><button id="gen">Generar reporte</button><button class="s" id="pdf">Imprimir / guardar PDF</button><button class="s" id="word">Descargar Word</button>
+<button class="s" id="save">Guardar captura</button><label class="s">Cargar captura <input type="file" id="load" accept=".json"></label></div>
+</div>
+<div id="report" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+// chart: columnas numéricas que se grafican
+const SEC=[
+{id:'obj',t:'Facturación vs objetivo anual',cols:['Mes','Año anterior','Objetivo','Avance'],rows:MESES,chart:[1,2,3],pct:[3,2]},
+{id:'apv',t:'Objetivo por asesor',cols:['Asesor','Objetivo'],rows:[],chart:[],note:'El avance se calcula solo con el Excel. Escribe el asesor igual que en la columna APV.'},
+{id:'leads',t:'Digital (leads)',cols:['Mes','Leads Facebook','Ventas Facebook','Leads Autodeal','Ventas Autodeal','Leads página','Ventas página'],rows:MESES,chart:[1,3,5]},
+{id:'afl',t:'Afluencia',cols:['Mes','Piso','Ventas piso','BDC','Ventas BDC','Llamadas','Ventas llamadas'],rows:MESES,chart:[1,3,5]},
+{id:'ava',t:'Avalúos y tomas',cols:['Mes','Avalúos','Tomas'],rows:MESES,chart:[1,2],pct:[2,1]},
+{id:'inv',t:'Inventario de vehículos',cols:['Categoría','Unidades','Inversión ($)'],rows:[],chart:[1],total:true},
+{id:'pla',t:'Plantilla y vacantes',cols:['Puesto','Plantilla','Vacantes'],rows:['Gerente','Asistente administrativo','F&I','Valuador','Preparador','APV'],chart:[],total:true}];
+let ventas=[],logo=null,charts=[],blocks=[];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
+const num=s=>{const n=parseFloat(String(s??'').replace(/[$,%\s]/g,''));return isNaN(n)?null:n};
+const money=n=>'$'+n.toLocaleString('es-MX',{maximumFractionDigits:2});
+
+function addRow(tb,n,vals=[]){const tr=tb.insertRow();for(let i=0;i<n;i++){const td=tr.insertCell();td.contentEditable=true;td.textContent=vals[i]??''}}
+for(const s of SEC){
+ const d=document.createElement('details');
+ d.innerHTML=`<summary>${s.t}</summary>${s.note?`<p>${s.note}</p>`:''}<div class="scroll"><table id="t_${s.id}"><thead><tr>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody></tbody></table></div><button class="s">+ Renglón</button><p>Comentario</p><textarea id="c_${s.id}"></textarea>`;
+ $('extra').appendChild(d);
+ const tb=d.querySelector('tbody');
+ (s.rows.length?s.rows:['','','','','','']).forEach(r=>addRow(tb,s.cols.length,[r]));
+ d.querySelector('button').onclick=()=>addRow(tb,s.cols.length);
+ tb.addEventListener('paste',e=>{e.preventDefault();const td=e.target.closest('td');if(!td)return;
+  const data=e.clipboardData.getData('text').replace(/\r/g,'').replace(/\n$/,'').split('\n').map(l=>l.split('\t'));
+  const r0=td.parentNode.sectionRowIndex,c0=td.cellIndex;
+  data.forEach((row,i)=>{while(tb.rows.length<=r0+i)addRow(tb,s.cols.length);row.forEach((v,j)=>{const c=tb.rows[r0+i].cells[c0+j];if(c)c.textContent=v.trim()})})});
+}
+const grid=id=>[...$('t_'+id).tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));
+
+function parseBook(wb){
+ const out=[];
+ for(const name of wb.SheetNames){
+  const a=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});
+  const h=a.findIndex(r=>r.map(norm).includes('APV')&&r.map(norm).includes('SERIE'));
+  if(h<0)continue;
+  const H=a[h].map(norm),col=k=>H.indexOf(k);
+  a.slice(h+1).forEach((r,i)=>{const g=k=>col(k)<0?'':norm(r[col(k)]);
+   if(!g('SERIE'))return;
+   out.push({hoja:name,fila:h+i+2,cliente:String(r[col('CLIENTE')]??'').trim(),serie:g('SERIE'),version:g('VERSION').split('//')[0].trim(),tipo:g('TIPO DE PRECIO'),operacion:g('OPERACION'),precio:num(r[col('PRECIO')])||0,apv:g('APV'),factura:g('FACTURA'),fuente:g('FUENTE'),incluir:true,avisos:[]});});
+ }
+ const series={};out.forEach(v=>(series[v.serie]??=[]).push(v));
+ out.forEach(v=>{
+  if(Object.values(v).includes('CANCELADO')){v.avisos.push('Marcada como CANCELADO');v.incluir=false}
+  if(series[v.serie].length>1)v.avisos.push('Serie repetida en: '+series[v.serie].filter(x=>x!==v).map(x=>x.factura).join(', '));
+  if(!v.fuente&&v.apv!=='CASA')v.avisos.push('Sin fuente');
+  if(!v.precio)v.avisos.push('Sin precio');
+ });
+ // folios fuera de secuencia (comparados con sus vecinos de la misma hoja)
+ out.forEach((v,i)=>{const n=x=>x&&x.hoja===v.hoja?+(x.factura.match(/\d+$/)||[NaN])[0]:NaN;
+  const p=n(out[i-1]),c=n(v),s=n(out[i+1]);if(s-p===2&&c!==p+1)v.avisos.push('Folio fuera de secuencia (se esperaba terminación '+(p+1)+')')});
+ return out;
+}
+function review(){
+ const f=ventas.map((v,i)=>[v,i]).filter(([v])=>v.avisos.length);
+ $('status').innerHTML=`<p><b>${ventas.length}</b> registros leídos, <b>${ventas.filter(v=>v.incluir).length}</b> se incluyen. ${f.length} con observaciones: desmarca los que no deban contarse.</p>`;
+ $('review').innerHTML=f.length?`<div class="scroll"><table><tr><th>Contar</th><th>Hoja</th><th>Fila</th><th>Factura</th><th>Cliente</th><th>Observación</th></tr>${f.map(([v,i])=>`<tr><td><input type="checkbox" data-i="${i}" ${v.incluir?'checked':''}></td><td>${esc(v.hoja)}</td><td>${v.fila}</td><td>${esc(v.factura)}</td><td>${esc(v.cliente)}</td><td>${esc(v.avisos.join('; '))}</td></tr>`).join('')}</table></div>`:'';
+}
+$('review').onchange=e=>{ventas[e.target.dataset.i].incluir=e.target.checked;review();$('report').hidden=true};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{ventas=parseBook(XLSX.read(await f.arrayBuffer()));$('report').hidden=true;review();
+  if(!ventas.length)$('status').textContent='No encontré hojas con las columnas SERIE y APV.'}
+ catch(err){$('status').textContent='No se pudo leer el archivo: '+err.message}};
+$('logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>logo=r.result;r.readAsDataURL(f)};
+
+function group(list,key){const m={};list.forEach(v=>{const k=v[key]||'SIN DATO';m[k]??=[0,0];m[k][0]++;m[k][1]+=v.precio});return Object.entries(m).sort((a,b)=>b[1][0]-a[1][0])}
+function chartImg(labels,sets){
+ const c=document.createElement('canvas');c.width=900;c.height=380;
+ const col=['#c3002f','#4a4a4f','#e8a33d','#3d7ea6'];
+ const labelPlugin={id:'v',afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.font='13px Arial';x.fillStyle='#222';x.textAlign='center';
+  ch.data.datasets.forEach((d,i)=>ch.getDatasetMeta(i).data.forEach((b,j)=>{if(d.data[j])x.fillText(d.data[j],b.x,b.y-4)}));x.restore()}};
+ const ch=new Chart(c,{type:'bar',data:{labels,datasets:sets.map((s,i)=>({label:s[0],data:s[1],backgroundColor:col[i%4]}))},options:{responsive:false,animation:false,devicePixelRatio:2,layout:{padding:{top:16}},plugins:{legend:{display:sets.length>1}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}},plugins:[labelPlugin]});
+ const url=c.toDataURL('image/png');ch.destroy();return url;
+}
+function build(){
+ const ok=ventas.filter(v=>v.incluir);blocks=[];
+ const add=(title,head,rows,img,text)=>blocks.push({title,head,rows:rows.map(r=>r.map(String)),img,text});
+ if(ok.length){
+  const total=ok.reduce((a,v)=>a+v.precio,0);
+  const hojas=group(ok,'hoja');
+  add('Resumen de ventas',['Concepto','Unidades','Importe'],[...hojas.map(([k,[n,m]])=>[k,n,money(m)]),['TOTAL',ok.length,money(total)]],chartImg(hojas.map(h=>h[0]),[['Unidades',hojas.map(h=>h[1][0])]]));
+  for(const [t,k] of [['Ventas por asesor (APV)','apv'],['Ventas por versión','version'],['Tipo de operación','operacion'],['Procedencia de la venta','fuente'],['Tipo de precio','tipo']]){
+   const g=group(k==='tipo'?ok.filter(v=>v.tipo):ok,k),n=g.reduce((a,x)=>a+x[1][0],0);if(!n)continue;
+   add(t,[t.includes('asesor')?'Asesor':'Concepto','Unidades','%','Importe'],g.map(([a,[u,m]])=>[a,u,Math.round(u/n*100)+'%',money(m)]),chartImg(g.map(x=>x[0]),[['Unidades',g.map(x=>x[1][0])]]));
+  }
+ }
+ for(const s of SEC){
+  if(s.id==='inv'&&plan!=='COMPLETO')continue;
+  const rows=grid(s.id).filter(r=>r.slice(1).some(x=>x!=='')),text=$('c_'+s.id).value.trim();
+  if(!rows.length){if(text)add(s.t,null,[],null,text);continue}
+  let head=[...s.cols],out=rows.map(r=>[...r]),img=null;
+  if(s.id==='apv'){
+   head=['Asesor','Objetivo','Avance','%'];
+   out=rows.map(r=>{const av=ok.filter(v=>v.apv===norm(r[0])).length,o=num(r[1]);return[r[0],r[1],av,o?Math.round(av/o*100)+'%':'-']});
+   img=chartImg(out.map(r=>r[0]),[['Objetivo',out.map(r=>num(r[1]))],['Avance',out.map(r=>r[2])]]);
+  }else{
+   if(s.chart.length)img=chartImg(out.map(r=>r[0]),s.chart.map(i=>[s.cols[i],out.map(r=>num(r[i]))]));
+   if(s.pct){const [a,b]=s.pct;head.push('%');out.forEach(r=>{const x=num(r[a]),y=num(r[b]);r.push(x!==null&&y?Math.round(x/y*100)+'%':'-')})}
+   if(s.total){s.cols.forEach((c,i)=>{if(c.includes('$'))out.forEach(r=>{const x=num(r[i]);if(x!==null)r[i]=money(x)})});out.push(['TOTAL',...s.cols.slice(1).map((c,i)=>{const t=rows.reduce((a,r)=>a+(num(r[i+1])||0),0);return c.includes('$')?money(t):t})])}
+  }
+  add(s.t,head,out,img,text);
+ }
+ const R=$('report');
+ R.innerHTML=(logo?`<p style="text-align:center"><img src="${logo}" style="max-height:90px"></p>`:'')+
+  `<h1>REPORTE DE RESULTADOS</h1><p style="text-align:center"><b>${esc([$('agencia').value,$('depto').value,$('mes').value].filter(Boolean).join(' · '))}</b><br>${esc($('autor').value)}</p>`+
+  blocks.map(b=>`<h3>${esc(b.title)}</h3>${b.text?`<p>${esc(b.text).replace(/\n/g,'<br>')}</p>`:''}${b.head?`<table class="block"><tr>${b.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}${b.img?`<img class="block" src="${b.img}">`:''}`).join('');
+ R.hidden=!blocks.length;
+ if(!blocks.length)alert('Carga el Excel o captura alguna sección.');
+ return blocks.length>0;
+}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const fname=()=>('Reporte '+[$('agencia').value,$('mes').value].join(' ')).replace(/[^\p{L}\p{N} _-]/gu,'').trim();
+$('gen').onclick=()=>{if(build())$('report').scrollIntoView()};
+$('pdf').onclick=()=>{if(build())setTimeout(()=>window.print(),300)};
+$('word').onclick=async()=>{if(!build())return;const D=docx;
+ const bytes=u=>Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0));
+ const P=(t,o={})=>new D.Paragraph({...o,children:[new D.TextRun({text:t,bold:o.bold})]});
+ const C={alignment:D.AlignmentType.CENTER};
+ const kids=[];
+ if(logo){const im=new Image();im.src=logo;await im.decode();const h=70;kids.push(new D.Paragraph({...C,children:[new D.ImageRun({data:bytes(logo),transformation:{height:h,width:h*im.width/im.height}})]}))}
+ kids.push(P('REPORTE DE RESULTADOS',{...C,heading:D.HeadingLevel.TITLE}),P([$('agencia').value,$('depto').value,$('mes').value].filter(Boolean).join(' · '),{...C,bold:true}),P($('autor').value,C));
+ for(const b of blocks){
+  kids.push(P(b.title,{heading:D.HeadingLevel.HEADING_1}));
+  if(b.text)b.text.split('\n').forEach(l=>kids.push(P(l)));
+  if(b.head){const w=Math.floor(9360/b.head.length);
+   kids.push(new D.Table({width:{size:w*b.head.length,type:D.WidthType.DXA},columnWidths:b.head.map(()=>w),rows:[b.head,...b.rows].map((r,i)=>new D.TableRow({tableHeader:i===0,children:r.map(c=>new D.TableCell({width:{size:w,type:D.WidthType.DXA},children:[new D.Paragraph({children:[new D.TextRun({text:c,bold:i===0,size:16})]})]}))}))}))}
+  if(b.img)kids.push(new D.Paragraph({children:[new D.ImageRun({data:bytes(b.img),transformation:{width:620,height:262}})]}));
+ }
+ download(await D.Packer.toBlob(new D.Document({sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:kids}]})),fname()+'.docx');
+};
+$('save').onclick=()=>{const d={campos:{},tablas:{}};['agencia','depto','mes','autor',...SEC.map(s=>'c_'+s.id)].forEach(i=>d.campos[i]=$(i).value);SEC.forEach(s=>d.tablas[s.id]=grid(s.id));d.logo=logo;download(new Blob([JSON.stringify(d)],{type:'application/json'}),'captura '+fname()+'.json')};
+$('load').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());
+ for(const [k,v] of Object.entries(d.campos))if($(k))$(k).value=v;
+ SEC.forEach(s=>{if(!d.tablas[s.id])return;const tb=$('t_'+s.id).tBodies[0];tb.innerHTML='';d.tablas[s.id].forEach(r=>addRow(tb,s.cols.length,r))});
+ logo=d.logo||null;$('report').hidden=true}catch{alert('El archivo de captura no es válido.')}};
+
+// ---- Licencia ----
+const API_URL='https://script.google.com/macros/s/AKfycbxwmfIAwebQa-6URyhu4GTMyEQWgm4dMGN6L_swyicyNlfoZpXt3TXiRFN_zkoFslzaqg/exec'; // pega aquí la URL /exec de tu app web de Apps Script
+let plan='';
+async function validar(){
+ const clave=$('clave').value.trim();plan='';
+ const fin=(ok,msg)=>{$('lic').textContent=msg;if(!ok){$('report').hidden=true;$('report').innerHTML=''}return ok};
+ if(!API_URL)return fin(false,'Falta configurar la dirección del servidor de licencias.');
+ if(!clave)return fin(false,'Escribe tu clave para generar reportes.');
+ $('lic').textContent='Validando...';
+ try{
+  const r=await(await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({clave})})).json();
+  if(!r.ok)return fin(false,r.mensaje);
+  plan=r.plan;try{localStorage.setItem('clave_reporte',clave)}catch{}
+  return fin(true,`Licencia activa: ${r.cliente} · Plan ${plan==='COMPLETO'?'Completo':'Básico (sin inventario)'} · Vence ${r.vence}`);
+ }catch{return fin(false,'No se pudo validar. Revisa tu conexión a internet.')}
+}
+for(const id of ['gen','pdf','word']){const accion=$(id).onclick;$(id).onclick=async()=>{if(await validar())await accion();else $('lic').scrollIntoView({block:'center'})}}
+$('activar').onclick=validar;
+try{$('clave').value=localStorage.getItem('clave_reporte')||''}catch{}
+if($('clave').value)validar();
+</script></body></html>
