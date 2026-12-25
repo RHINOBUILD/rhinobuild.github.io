@@ -15,6 +15,11 @@
           poster: "assets/video/datil-amargo-trailer-t1.jpg",
           sinopsis: "Durante 30 años una familia del oasis de San Dátil guardó un secreto, hasta que llegó una forastera con la verdad en sus manos."
         },
+        especial: {
+          titulo: "La posada de San Dátil", nombre: "Especial navideño", disponible: true, duracion: "1:04",
+          video: "assets/video/datil-amargo-t1-especial-navidad.mp4", poster: "assets/video/datil-amargo-t1-especial-navidad.jpg",
+          sinopsis: "Es Navidad y en San Dátil hay tregua. Higinio llega en son de paz, Leticia se adueña de la piñata y Chona encuentra un regalo que mejor no cuenta… todavía."
+        },
         episodios: [
           { numero: 1, titulo: "La forastera", disponible: true, duracion: "2:32",
             video: "assets/video/datil-amargo-t1-cap01.mp4", poster: "assets/video/datil-amargo-t1-cap01.jpg",
@@ -82,10 +87,12 @@
   function episodio(t, n) {
     var tem = temporada(t);
     if (!tem) return null;
+    if (n === "especial") return tem.especial || null;
     for (var i = 0; i < tem.episodios.length; i++) if (tem.episodios[i].numero === n) return tem.episodios[i];
     return null;
   }
   function siguienteDe(t, n) {
+    if (n === "especial") return null;
     var ep = episodio(t, n + 1);
     return ep && ep.disponible ? ep : null;
   }
@@ -112,6 +119,7 @@
     var prog = leerProgreso();
     lista.innerHTML = "";
     if (tem.trailer) lista.appendChild(itemLista(tem.numero, null, tem.trailer, prog));
+    if (tem.especial) lista.appendChild(itemLista(tem.numero, "especial", tem.especial, prog));
     tem.episodios.forEach(function (ep) { lista.appendChild(itemLista(tem.numero, ep.numero, ep, prog)); });
   }
 
@@ -132,7 +140,7 @@
     var texto = document.createElement("span");
     texto.className = "rep-item-texto";
     var arriba = document.createElement("small");
-    arriba.textContent = esTrailer ? "Tráiler" : "Capítulo " + n + (disponible ? " · " + ep.duracion : "");
+    arriba.textContent = esTrailer ? "Tráiler" : (n === "especial" ? ep.nombre : "Capítulo " + n) + (disponible ? " · " + ep.duracion : "");
     var nombre = document.createElement("strong");
     nombre.textContent = esTrailer ? "Tráiler de la temporada" : (disponible ? ep.titulo : "Próximamente");
     texto.appendChild(arriba);
@@ -171,7 +179,7 @@
 
     video.poster = ep.poster;
     video.src = ep.video;
-    etiqueta.textContent = SERIE.titulo + " · Temporada " + t + (n === null ? " · Tráiler" : " · Capítulo " + n);
+    etiqueta.textContent = SERIE.titulo + " · Temporada " + t + (n === null ? " · Tráiler" : n === "especial" ? " · " + ep.nombre : " · Capítulo " + n);
     titulo.textContent = n === null ? "Tráiler" : ep.titulo;
     sinopsis.textContent = ep.sinopsis;
 
@@ -186,7 +194,7 @@
       if (pr && pr.catch) pr.catch(function () { /* el navegador pidió un toque */ });
     }
 
-    var hash = n === null ? "#t" + t + "-trailer" : "#" + clave(t, n);
+    var hash = n === null ? "#t" + t + "-trailer" : n === "especial" ? "#t" + t + "-especial" : "#" + clave(t, n);
     if (location.hash !== hash) history.replaceState(null, "", hash);
     if (continuarCaja) continuarCaja.hidden = true;
     pintarPestanas();
@@ -260,6 +268,8 @@
     }
     var tr = h.match(/^#t(\d+)-trailer$/);
     if (tr) return { t: parseInt(tr[1], 10), ep: null };
+    var es = h.match(/^#t(\d+)-especial$/);
+    if (es && episodio(parseInt(es[1], 10), "especial")) return { t: parseInt(es[1], 10), ep: "especial" };
     if (h === "#trailer") return { t: 1, ep: null };
     return null;
   }
@@ -290,7 +300,7 @@
       cargar(u.t, u.ep, false, p.visto ? 0 : p.pos);
       if (continuarCaja && p.pos > 5 && !p.visto) {
         var ep = episodio(u.t, u.ep);
-        continuarCaja.querySelector("span").textContent = "Te quedaste en el capítulo " + u.ep + ": " + ep.titulo + ".";
+        continuarCaja.querySelector("span").textContent = "Te quedaste en " + (u.ep === "especial" ? "el especial navideño" : "el capítulo " + u.ep) + ": " + ep.titulo + ".";
         continuarCaja.hidden = false;
         continuarCaja.querySelector("button").onclick = function () {
           continuarCaja.hidden = true;
