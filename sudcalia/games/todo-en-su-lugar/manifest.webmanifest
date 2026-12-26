@@ -1,0 +1,35 @@
+{
+  "name": "Todo en su lugar · Sudcalia Games",
+  "short_name": "Todo en su lugar",
+  "description": "Ordena cuartos, repisas y loncheras en este juego de acomodar de Sudcalia Games: 60 niveles que se van complicando.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "lang": "es-MX",
+  "background_color": "#2B0F2E",
+  "theme_color": "#2B0F2E",
+  "categories": [
+    "games",
+    "puzzle"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
