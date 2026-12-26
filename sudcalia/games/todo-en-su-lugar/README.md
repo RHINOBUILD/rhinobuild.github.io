@@ -8,3 +8,5 @@ Juego de ordenar y acomodar para el navegador del celular.
 - Al cambiar archivos, sube la versión de `CACHE` en `sw.js` para que los celulares descarguen lo nuevo.
 
 Creado por RHINOBUILD.
+
+**Liga oculta:** el juego no aparece en `games.html` ni en `sitemap.xml` y lleva `noindex`. Para publicarlo, quita la etiqueta `robots` de `index.html` y agrega su tarjeta.
