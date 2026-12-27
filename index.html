@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050f22">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<meta property="og:image" content="https://rhinobuild.github.io/assets/favicon-512.png">
+<meta property="og:image" content="https://rhinobuild.github.io/assets/og-formatos.png">
 <link rel="canonical" href="https://rhinobuild.github.io/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"RHINOBUILD","url":"https://rhinobuild.github.io","logo":"https://rhinobuild.github.io/assets/favicon-512.png","email":"contacto@rhinobuild.org","description":"Desarrollo de software a la medida: plataformas web, automatización e inteligencia artificial.","sameAs":["https://github.com/RHINOBUILD"]}
@@ -124,6 +124,17 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
   .chips span{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
 
+  .prod-venta{border-color:rgba(90,169,255,.55);background:linear-gradient(180deg,var(--panel),var(--bg-2))}
+  .tag-ok{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+  .incluye{list-style:none;display:grid;gap:8px}
+  .incluye li{font-size:15px;padding-left:20px;position:relative}
+  .incluye li::before{content:"";position:absolute;left:0;top:.65em;width:9px;height:2px;background:var(--accent)}
+  .precio{margin-top:auto;padding-top:8px;color:var(--muted);font-size:15px}
+  .precio b{font-family:var(--display);font-size:34px;color:var(--text);margin-right:4px}
+  .prod-cta{display:flex;flex-wrap:wrap;gap:10px}
+  .proj .nota{font-size:13.5px}.nota a{color:var(--accent-2);text-decoration:underline}
+  section[id]{scroll-margin-top:68px}
+
   /* Process */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .step{padding:28px;border-right:1px solid var(--line);background:var(--bg-2)}
@@ -229,9 +240,9 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <ul id="menu">
+      <li><a href="#productos">Productos</a></li>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#productos">Productos</a></li>
       <li><a href="#proceso">Proceso</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#faq">Preguntas</a></li>
@@ -254,7 +265,7 @@
         <div class="cta-row">
           <a href="#contacto" class="btn btn-primary">Hablemos de tu proyecto
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="#proyectos" class="btn btn-ghost">Ver proyectos</a>
+          <a href="#productos" class="btn btn-ghost">Ver productos</a>
         </div>
       </div>
       <div class="term" aria-hidden="true">
@@ -276,6 +287,34 @@
         <div><b>A la medida</b><span>Nada de plantillas genéricas</span></div>
         <div><b>Con IA</b><span>Integrada donde aporta valor</span></div>
         <div><b>Multi-sede</b><span>Pensado para crecer contigo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="label">Productos</div>
+        <h2>Listos para usar en tu empresa.</h2>
+        <p>Herramientas terminadas que puedes usar hoy, sin contratar un proyecto a la medida.</p>
+      </div>
+      <div class="projects">
+        <article class="proj prod-venta reveal">
+          <div class="proj-top"><h3>Formatos de Seguridad e Higiene</h3><span class="tag tag-ok">Disponible</span></div>
+          <p>Captura los datos de tu empresa y tu logotipo una vez, y descarga cada formato en Word o PDF, listo para revisar y firmar.</p>
+          <ul class="incluye"><li>Acta de la Comisión de Seguridad e Higiene</li><li>Designación del responsable de seguridad y salud</li><li>Política de riesgos psicosociales</li><li>Registro de entrega de EPP</li></ul>
+          <div class="precio"><b>$499</b> MXN · pago único por empresa</div>
+          <div class="prod-cta"><a class="btn btn-primary" href="formatos-syh/?comprar=1">Comprar ahora</a><a class="btn btn-ghost" href="formatos-syh/?demo=1">Probar gratis</a></div>
+          <p class="nota">Pago por transferencia SPEI. Recibes tu código por correo al verificar tu pago. <a href="condiciones-de-compra.html">Condiciones de compra</a></p>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-top"><h3>Evaluación NOM-035</h3><span class="tag">Próximamente</span></div>
+          <p>Aplica los cuestionarios en línea a tu personal, con calificación automática por centro de trabajo e informes descargables.</p>
+          <ul class="incluye"><li>Enlace y código QR para contestar</li><li>Guía I, II o III según tu número de trabajadores</li><li>Informes y registros en Excel</li></ul>
+          <div class="precio">Licencia anual por empresa</div>
+          <div class="prod-cta"><a class="btn btn-ghost" href="nom035/panel.html?demo">Ver demostración</a><a class="btn btn-ghost" href="mailto:contacto@rhinobuild.org?subject=Me%20interesa%20la%20plataforma%20NOM-035">Avísame</a></div>
+        </article>
       </div>
     </div>
   </section>
@@ -390,21 +429,6 @@
           <div class="chips"><span>Psicometría</span><span>IA</span><span>Pipeline</span></div>
         </article>
       </div>
-      <div class="sec-head reveal" id="productos" style="margin-top:64px">
-        <div class="label">Productos</div>
-        <h2>Listos para usar en tu empresa.</h2>
-        <p>Herramientas que ya construimos y que puedes usar sin proyecto a la medida.</p>
-      </div>
-      <a class="proj reveal" href="formatos-syh/" style="text-decoration:none;color:inherit">
-        <div class="proj-top"><h3>Formatos de Seguridad e Higiene</h3><span class="tag">Próximamente</span></div>
-        <p>Acta de la comisión, designación del responsable, política de riesgos psicosociales y registro de EPP. Captura los datos de tu empresa y tu logotipo una vez y descarga cada formato en Word o PDF, listo para firmar.</p>
-        <div class="chips"><span>Word y PDF</span><span>Con tu logotipo</span><span>Pago único</span></div>
-      </a>
-      <a class="proj reveal" href="nom035/" style="text-decoration:none;color:inherit">
-        <div class="proj-top"><h3>Evaluación NOM-035</h3><span class="tag">Próximamente</span></div>
-        <p>Cuestionarios en línea para tu personal, calificación automática por centro de trabajo e informes descargables. Mira la demostración.</p>
-        <div class="chips"><span>Licencia anual</span><span>Enlace y QR</span><span>Informes</span></div>
-      </a>
     </div>
   </section>
 
@@ -481,7 +505,11 @@
           <p>Depende del alcance. Después de una primera llamada de diagnóstico, sin costo, te enviamos una propuesta con precio cerrado por etapa, para que sepas exactamente qué pagas y qué recibes.</p>
         </details>
         <details>
-          <summary>¿Cuánto tiempo tarda?</summary>
+          <summary>¿Cómo compro los Formatos de Seguridad e Higiene?</summary>
+          <p>Entra al producto, deja tus datos y haz la transferencia SPEI con el número de pedido como concepto. Responde el correo del pedido con tu comprobante y, al verificar el pago, te llega tu código de acceso.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tiempo tarda un proyecto a la medida?</summary>
           <p>Una herramienta puntual (un formulario inteligente, un generador de documentos) puede estar lista en una o dos semanas. Una plataforma con varios módulos se entrega por etapas a lo largo de uno a tres meses.</p>
         </details>
         <details>
@@ -569,7 +597,7 @@
       </div>
       <div>
         <h4>Contacto</h4>
-        <ul><li><a href="mailto:contacto@rhinobuild.org">contacto@rhinobuild.org</a></li><li><a href="aviso-de-privacidad.html">Aviso de privacidad</a></li></ul>
+        <ul><li><a href="mailto:contacto@rhinobuild.org">contacto@rhinobuild.org</a></li><li><a href="condiciones-de-compra.html">Condiciones de compra</a></li><li><a href="aviso-de-privacidad.html">Aviso de privacidad</a></li></ul>
       </div>
     </div>
     <div class="foot">

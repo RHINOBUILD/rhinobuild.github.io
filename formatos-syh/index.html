@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://rhinobuild.github.io/formatos-syh/">
 <meta property="og:title" content="Formatos de Seguridad e Higiene · RHINOBUILD">
 <meta property="og:description" content="Captura los datos de tu empresa una sola vez y descarga cada formato en Word o PDF, con tu logotipo.">
+<meta property="og:image" content="https://rhinobuild.github.io/assets/og-formatos.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rhinobuild.github.io/formatos-syh/">
 <meta name="theme-color" content="#0B2545">
@@ -206,7 +207,7 @@ textarea.i{min-height:70px;resize:vertical}
 }
 </style>
 </head>
-<body class="sin-venta">
+<body>
 
 <div class="config-aviso" id="aviso-config" hidden>La plataforma todavía no está conectada. Pega la URL de tu aplicación web de Apps Script en <code>API_URL</code> (ver LEEME).</div>
 
@@ -228,7 +229,7 @@ textarea.i{min-height:70px;resize:vertical}
         <h1>Tus formatos de seguridad e higiene, listos para firmar</h1>
         <p class="lead">Captura los datos de tu empresa una sola vez, sube tu logotipo y descarga cada formato en Word o PDF, ya llenos y con tu marca.</p>
         <div class="cta">
-          <button class="btn pri solo-venta" type="button" id="cta-comprar">Comprar acceso · <span class="js-precio">$—</span></button>
+          <button class="btn pri solo-venta" type="button" id="cta-comprar">Comprar acceso · <span class="js-precio">$499</span></button>
           <a class="btn pri solo-pronto" id="cta-avisame" href="mailto:contacto@rhinobuild.org?subject=Av%C3%ADsenme%20cuando%20est%C3%A9n%20listos%20los%20Formatos%20de%20Seguridad%20e%20Higiene&body=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20est%C3%A9n%20disponibles.">Avísame cuando esté disponible</a>
           <button class="btn sec solo-api" type="button" id="cta-demo">Probar demo gratis</button>
         </div>
@@ -275,7 +276,7 @@ textarea.i{min-height:70px;resize:vertical}
   <section class="sec-w solo-venta" style="padding-top:0">
     <div class="precio-box">
       <div>
-        <div class="p"><span class="js-precio">$—</span> <small>MXN · pago único</small></div>
+        <div class="p"><span class="js-precio">$499</span> <small>MXN · pago único</small></div>
         <ul><li>Los 4 formatos, sin límite de descargas</li><li>Word y PDF con tu logotipo</li><li>Funciona en hasta 3 dispositivos</li></ul>
       </div>
       <button class="btn pri" type="button" id="cta-comprar2">Comprar acceso</button>
@@ -288,11 +289,13 @@ textarea.i{min-height:70px;resize:vertical}
     <details class="faq"><summary>¿Guardan los datos de mi empresa?</summary><p>No. Lo que escribes en los formatos y tu logotipo se quedan en tu navegador y no se envían a nuestros servidores. Solo guardamos los datos de tu compra: nombre, correo y empresa.</p></details>
     <details class="faq"><summary>¿Puedo editar el documento?</summary><p>Sí. Si lo descargas en Word, lo puedes modificar como cualquier documento.</p></details>
     <details class="faq"><summary>¿Los formatos son válidos ante la autoridad?</summary><p>Son modelos de uso general basados en las normas oficiales mexicanas aplicables. Cada centro de trabajo es distinto, así que revisa que correspondan a tu situación antes de firmarlos. No sustituyen la asesoría de un especialista en seguridad y salud en el trabajo.</p></details>
-    <details class="faq"><summary>¿Cuándo recibo mi código?</summary><p>Con pago por tarjeta, al confirmarse el pago. Con transferencia, en cuanto verificamos tu comprobante en horario hábil.</p></details>
+    <details class="faq"><summary>¿Cómo pago?</summary><p>Por transferencia SPEI desde cualquier banco. Al hacer tu pedido te mostramos la CLABE, el monto y el concepto, y también te los enviamos por correo. $499 MXN es el precio final.</p></details>
+    <details class="faq"><summary>¿Necesitas factura?</summary><p>Escríbenos a <a href="mailto:contacto@rhinobuild.org?subject=Factura%20Formatos%20SyH">contacto@rhinobuild.org</a> antes de hacer tu pago.</p></details>
+    <details class="faq"><summary>¿Cuándo recibo mi código?</summary><p>En cuanto verificamos tu transferencia, en horario hábil. Responde el correo de tu pedido con el comprobante y te enviamos el código al mismo correo.</p></details>
     <details class="faq"><summary>¿Puedo usar mi código en varias computadoras?</summary><p>Sí, hasta en 3 dispositivos, siempre para la misma empresa.</p></details>
   </section>
 
-  <footer class="pie">Creado por <b>RHINOBUILD</b> · <a id="pie-contacto" href="mailto:contacto@rhinobuild.org">contacto</a> · <a href="../">Volver al sitio</a></footer>
+  <footer class="pie">Creado por <b>RHINOBUILD</b> · <a id="pie-contacto" href="mailto:contacto@rhinobuild.org">contacto</a> · <a href="../condiciones-de-compra.html">condiciones de compra</a> · <a href="../aviso-de-privacidad.html">privacidad</a> · <a href="../">Volver al sitio</a></footer>
 </div>
 
 <!-- ======================= APLICACIÓN ======================= -->
@@ -347,7 +350,7 @@ textarea.i{min-height:70px;resize:vertical}
     <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
     <div id="mc-paso1">
       <h3 id="mc-t">Comprar acceso</h3>
-      <p class="s"><span class="js-precio">$—</span> MXN · pago único · 1 empresa</p>
+      <p class="s"><span class="js-precio">$499</span> MXN · pago único · 1 empresa</p>
       <label class="f" for="c-nombre">Tu nombre</label>
       <input class="i" id="c-nombre" autocomplete="name" maxlength="120">
       <label class="f" for="c-correo">Correo (ahí te enviamos tu código)</label>
@@ -358,6 +361,7 @@ textarea.i{min-height:70px;resize:vertical}
       <input class="i" id="c-wa" type="tel" autocomplete="tel" maxlength="30">
       <div id="c-metodos"></div>
       <div class="aviso err" id="c-error" hidden></div>
+      <p class="s" style="margin-top:12px">Al continuar aceptas las <a href="../condiciones-de-compra.html" target="_blank" rel="noopener">condiciones de compra</a> y el <a href="../aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
       <div class="acciones-m"><button class="btn pri" type="button" id="c-enviar">Continuar</button></div>
     </div>
     <div id="mc-paso2" hidden>
@@ -501,7 +505,7 @@ const guardarLocal = debounce(() => {
 /* =============================== LANDING / COMPRA =============================== */
 function ventaAbierta() { return !!(S.config && (S.config.speiActivo || S.config.stripeActivo)); }
 function aplicarModoVenta() {
-  document.body.classList.toggle('sin-venta', !ventaAbierta());
+  document.body.classList.toggle('sin-venta', !!S.config && !ventaAbierta());
   document.body.classList.toggle('sin-api', !apiListo());
 }
 async function cargarConfig() {
@@ -513,7 +517,8 @@ async function cargarConfig() {
   } catch (e) { /* se reintenta al comprar */ }
 }
 
-function abrirCompra() {
+async function abrirCompra() {
+  if (!S.config) { cargando(true); await cargarConfig(); aplicarModoVenta(); cargando(false); }
   $('#mc-paso1').hidden = false; $('#mc-paso2').hidden = true; $('#c-error').hidden = true;
   const met = $('#c-metodos'); met.innerHTML = '';
   const c = S.config;
@@ -974,7 +979,10 @@ function eventos() {
   aplicarModoVenta();
   if (apiListo() && await revisarRetornoStripe()) return;
   const guardado = store.get('syh_codigo');
-  if (guardado && apiListo()) { cargando(true); await entrarConCodigo(guardado, true); cargando(false); }
+  if (guardado && apiListo()) { cargando(true); const dentro = await entrarConCodigo(guardado, true); cargando(false); if (dentro) return; }
+  const q = new URLSearchParams(location.search);
+  if (q.has('demo')) entrarConCodigo('DEMO', false);
+  else if (q.has('comprar') && !document.body.classList.contains('sin-venta')) abrirCompra();
 })();
 </script>
 </body>
