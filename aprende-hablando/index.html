@@ -81,14 +81,14 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance}h2
 <style>#sum{max-width:720px;margin:auto;padding:28px 16px 40px;display:grid;gap:24px}#sum ul{margin:0;padding-left:20px}#sum li{margin:6px 0}.num{font-size:44px;font-weight:700;line-height:1}</style>
 <main id="sum" hidden></main>
 <style>#cfg{max-width:520px;margin:auto;padding:28px 16px;display:grid;gap:18px}#cfg label{display:grid;gap:6px;font-weight:500}#cfg input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px;min-height:48px;width:100%}footer{text-align:center;padding:0 16px 24px;font-size:14px}</style>
-<main id="cfg" hidden><h1>Conecta tu tutor</h1><p class="soft">Solo se hace una vez en cada celular. Los datos salen de tu proyecto de Apps Script.</p>
+<main id="cfg" hidden><h1>Conecta tu tutor</h1><p class="soft">Solo se hace una vez en cada celular. Escribe el código de acceso que te dieron.</p>
 <form id="cfgF" style="display:grid;gap:16px"><label for="cU">URL de la aplicación web (termina en /exec)<input id="cU" type="url" required placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off"></label>
 <label for="cC">Código de acceso<input id="cC" required autocapitalize="off" autocomplete="off" spellcheck="false"></label><button class="go">Conectar y probar</button></form><p id="cM" role="status"></p>
 <p class="soft" style="font-size:14px">Tu voz se envía a Google Gemini para contestarte. Esta app no guarda las grabaciones. En el nivel gratuito, Google puede usar lo que envías para mejorar sus productos.</p></main>
 
 <script>{
 // OPCIONAL: pega aquí la URL /exec para no escribirla en cada celular. El código de acceso NO se pone aquí.
-const URL_SERVIDOR='';
+const URL_SERVIDOR='https://script.google.com/macros/s/AKfycbzNSj7k3VeTDHskc7g6QRfQzqQmtsQNsp3hywMlNaZHzb1ix9a4XcLRxGsMHrVBOHvm/exec';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T=[
 {k:'en',b:'en-US',l:'en',n:'Inglés',who:'Emma',f:'#ffc94d',g:'#f2a93b',sk:'#f3c6a5',sh:'#dfa482',h:'#8a4b2a',c:'#2456c7',s:'long',v:'airy'},
@@ -187,7 +187,7 @@ Devuelve SOLO un objeto JSON:
 {"heard":"","pron":"","fix":null o {"said":"lo que dijo mal","better":"cómo se dice, en ${t.n}","rom":"${t.r?'romanización de better':''}","why":"..."},"good":"" ,"say":[{"l":"es" o "t","t":"texto; l=t es ${t.n}, l=es es español"}],"rom":"${t.r?'romanización de los segmentos t':''}","tr":"traducción al español de los segmentos t","hint":"una respuesta posible, en ${t.n}","hrom":"${t.r?'romanización de hint':''}","htr":"su traducción"}
 Conversación hasta ahora:
 ${S.log.filter(m=>m.r!=='e').slice(-18).map(m=>m.r==='u'?'PERSONA: '+(m.x||'(audio adjunto)'):t.who.toUpperCase()+': '+m.say.map(s=>s.t).join(' ')).join('\n')||'(aún no empieza: salúdale, preséntate y arranca)'}`}
-const ERR={codigo:'El código de acceso no coincide. Revísalo en Conexión.',clave:'La clave de Gemini no es válida. Revisa GEMINI_API_KEY en tu Apps Script.',cuota:'Gemini llegó al límite de uso. Espera un minuto e inténtalo.',limite:'Se alcanzó el límite de turnos de hoy.',saturado:'Gemini está saturado. Inténtalo en unos segundos.',modelo:'Gemini rechazó la petición. Revisa el registro de tu Apps Script.',tamano:'El mensaje fue muy largo. Inténtalo más corto.',red:'No hay conexión con tu servidor. Revisa tu internet y la URL en Conexión.',tiempo:'Tardó demasiado en contestar.'};
+const ERR={plan:'Tu proyecto de Gemini no tiene nivel gratuito. Usa una clave de otro proyecto o activa la facturación.',codigo:'El código de acceso no coincide. Revísalo en Conexión.',clave:'La clave de Gemini no es válida. Revisa GEMINI_API_KEY en tu Apps Script.',cuota:'Gemini llegó al límite de uso. Espera un minuto e inténtalo.',limite:'Se alcanzó el límite de turnos de hoy.',saturado:'Gemini está saturado. Inténtalo en unos segundos.',modelo:'Gemini rechazó la petición. Revisa el registro de tu Apps Script.',tamano:'El mensaje fue muy largo. Inténtalo más corto.',red:'No hay conexión con tu servidor. Revisa tu internet y la URL en Conexión.',tiempo:'Tardó demasiado en contestar.'};
 const why=e=>ERR[e?.code]||'No pude contestar esta vez.';
 async function post(o){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),70000);let t;
  try{t=await(await fetch(conf.u,{method:'POST',body:JSON.stringify({codigo:conf.c,...o}),signal:ac.signal})).text()}catch(e){throw{code:e.name==='AbortError'?'tiempo':'red'}}finally{clearTimeout(to)}
